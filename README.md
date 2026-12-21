@@ -1,22 +1,30 @@
 # Kyma
 
-The AI salesperson for the Indian lending ecosystem.
+Static marketing site for [kymahq.com](https://kymahq.com). The checked-in HTML, assets, sitemap and robots file work with the existing GitHub Pages publishing source. No server-side JavaScript or deployment change is required.
 
-## About
+## Local work
 
-Kyma is an AI sales agent for NBFCs, PLAs (Private Lending Apps), LSPs (Loan Service Providers), and DSAs (Direct Selling Agents). It engages every inbound lead, reads intent from natural-language conversation, cross-sells the right loan product, maintains a relationship across sessions, and walks the borrower all the way to a KYC-complete, consented application.
+Use Node 22 or newer. From the repository root run these commands.
 
-Live on WhatsApp today, voice next, cross-platform from day one.
+```sh
+npm ci
+npm run build
+npm run check
+python3 -m http.server 3000
+```
 
-## Website
+Open [the local homepage](http://localhost:3000/). Serve from the domain root so the canonical routes, icons and assets resolve correctly. The browser runs the demo locally using fictional data. The production hostname enables the existing analytics integration.
 
-Visit [kymahq.com](https://kymahq.com)
+## Publishing from Claude or Codex
 
-## Contact
+Point your agent at [the editorial workflow](_source/editorial.md). Use a feature branch, build, review a preview and commit the source plus generated output together. The current production branch is main. A push to main can publish.
 
-- Email: vatsal@kymahq.com
-- LinkedIn: [Vatsal Kanakiya](https://linkedin.com/in/vazzup) | [Dhruvin Bagadia](https://www.linkedin.com/in/dhruvin-bagadia-a34450191/)
+- Edit articles in `_source/guides`, financial journeys in `_source/solutions` and capabilities in `_source/products`. A filename becomes its directory URL.
+- Shared navigation, homepage, product links and footer live in `_source/layout.js`. Other page bodies are in `_source/pages`. Templates and metadata are in `_source/build.js`.
+- Edit `styles.css`, `script.js` and `demo.js` directly. The build doesn't rewrite these files.
+- Add icons using the layout helper, or register runtime-only icon names in the build. Lucide and font licences are under `assets`.
+- Removing or moving a source also requires removing the previously generated page and updating links. Retain important old URLs.
 
-## Deployment
+## Demo checks
 
-This site is hosted on GitHub Pages. Any push to the `main` branch will automatically deploy updates.
+Use Personal loan, Credit card and Insurance. Switch channel after the first answer and verify the second question persists. Edit an answer, decline consent and confirm the funnel remains at 52 submissions. Resume, submit and check it reaches 53. Configure WhatsApp and upfront guidance and confirm the restarted flow explains the second field. Figures are synthetic. The separate agent permission example is a roadmap concept.
