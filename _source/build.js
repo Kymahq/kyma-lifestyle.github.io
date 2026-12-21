@@ -37,7 +37,7 @@ const site = {
   "@type": "Organization",
   name: "Kyma",
   url: base + "/",
-  logo: base + "/assets/brand/kyma-logo-dark.svg",
+  logo: base + "/assets/brand/kyma-logo-light.svg",
 };
 function page(
   url,
@@ -69,6 +69,7 @@ function page(
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Kyma</title>
 <meta name="description" content="${esc(description)}">

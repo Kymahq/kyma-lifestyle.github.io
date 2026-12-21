@@ -2,8 +2,8 @@ export const booking = "https://cal.com/kymavatsal/30min";
 export const icon = (name) =>
   `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
 export const logo =
-  '<a class="logo" href="/" aria-label="Kyma home"><img width="102" height="32" src="/assets/brand/kyma-logo-dark.svg" alt="Kyma"></a>';
-export const book = `<a class="button dark" data-event="book_demo" href="${booking}" target="_blank" rel="noopener noreferrer">Book a demo</a>`;
+  '<a class="logo" href="/" aria-label="Kyma home"><img width="102" height="32" src="/assets/brand/kyma-logo-light.svg" alt="Kyma"></a>';
+export const book = `<a class="button primary" data-event="book_demo" href="${booking}" target="_blank" rel="noopener noreferrer">Book a demo</a>`;
 const groups = {
   Products: [
     [
@@ -89,7 +89,7 @@ ${Object.entries(groups)
 </div><div class="legal"><span>© 2026 Kyma Intelligence Pvt. Ltd.</span>
 <a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/data-deletion.html">Data deletion</a></div></div></footer>`;
 export const demoLink = (label = "Try the demo", scenario = "") =>
-  `<a class="button blue" href="/${scenario ? "?journey=" + scenario.replaceAll("&", "&amp;") : ""}#demo">${icon("play")}${label}</a>`;
+  `<a class="button primary" href="/${scenario ? "?journey=" + scenario.replaceAll("&", "&amp;") : ""}#demo">${icon("play")}${label}</a>`;
 export function trust() {
   return `<a class="trust" href="/security/"><span>Built for financial institutions</span><b>${icon("shield-check")}ISO 27001 certified</b><b>${icon("badge-check")}SOC 2</b></a>`;
 }
@@ -97,11 +97,19 @@ export function guideList(articles) {
   return `<div class="reading">${articles.map((g) => `<a href="${g.url}"><span class="eyebrow">${g.topic}</span><h3>${g.title}</h3><p>${g.description}</p><strong>Read guide</strong></a>`).join("")}</div>`;
 }
 export function home(guides) {
-  return `<div class="hero"><div class="intro wrap">
+  return `<div class="hero"><div class="stage"><div class="intro wrap">
+<div class="pitch">
 <h1>The AI front office for<br><em>financial product sales</em></h1>
 <p>Kyma helps banks, NBFCs and insurers guide customers from their first question to a completed application across web and WhatsApp.</p>
-<div class="actions">${demoLink("Try interactive demo")}<a class="button white" href="#products">Explore products</a></div>
+<div class="actions">${demoLink("Try interactive demo")}<a class="button secondary" href="#products">Explore products</a></div>
 </div>
+<div class="phone" aria-hidden="true">
+  <img class="figure" src="/assets/brand/hero-mask-figure.webp" width="736" height="1180" fetchpriority="high" alt="">
+  <img class="mark" src="/assets/brand/kyma-mark-light.svg" alt="">
+  <span class="question">Can I apply for a personal loan here?</span>
+  <span class="answer">Yes. How much would you like to borrow?</span>
+</div>
+</div></div>
 <section id="demo" aria-label="Interactive demo using fictional data" tabindex="-1">
 <div class="console"><div class="toolbar">
 <div class="cases" role="group" aria-label="Demo product">
@@ -120,7 +128,7 @@ ${[
 </div>
 <div class="workspace">
 <div class="chat">
-<div class="chat-head"><div class="avatar"><img src="/assets/brand/kyma-mark-dark.svg" alt="" width="22" height="22"></div>
+<div class="chat-head"><div class="avatar"><img src="/assets/brand/kyma-mark-light.svg" alt="" width="22" height="22"></div>
 <div><strong>Kyma Assistant</strong><small>Interactive demo</small></div>
 <button id="switch" title="Switch channel"></button></div>
 <div id="log" role="log" aria-label="Demo conversation"></div>
@@ -180,7 +188,7 @@ ${[
 <section class="future"><div class="wrap split"><div><span class="eyebrow">On the roadmap</span>
 <h2>When your customer <em>sends an agent.</em></h2>
 <p>What happens when someone asks a personal AI agent to apply for a loan? We’re designing a way for institutions to check the agent’s authority and keep the customer in control.</p>
-<a href="/products/agent-interfaces/" class="button white">Explore agent interfaces</a></div>
+<a href="/products/agent-interfaces/" class="button secondary">Explore agent interfaces</a></div>
 <div class="delegation"><div>${icon("user-round")}Customer<span>Compare options for me</span></div>
 <div>${icon("bot")}Personal agent<span>Requests product terms</span></div>
 <div>${icon("shield-check")}Financial institution<span>Checks permission</span></div></div></div></section>

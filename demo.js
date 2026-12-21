@@ -120,7 +120,7 @@ function renderStudio() {
     inspector.innerHTML = `<form class="report"><h3>Configure this journey</h3><p>Choose how to guide the applicant.</p>
       <label>Starting channel<select name="channel"><option>Web</option><option>WhatsApp</option></select></label>
       <label>Guidance<select name="guidance"><option>Explain on request</option><option>Explain upfront</option></select></label>
-      <button class="button blue">Apply and restart</button></form>`;
+      <button class="button primary">Apply and restart</button></form>`;
     const form = inspector.querySelector("form");
     form.elements.channel.selectedIndex = Number(config.whatsapp);
     form.elements.guidance.selectedIndex = Number(config.upfront);
