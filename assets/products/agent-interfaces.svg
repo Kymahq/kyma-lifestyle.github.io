@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+<defs>
+  <linearGradient id="wire" x2="1" y2=".55">
+    <stop stop-color="#777"/>
+    <stop offset=".32" stop-color="white"/>
+    <stop offset=".56" stop-color="#888"/>
+    <stop offset=".72" stop-color="#f5ebdc"/>
+    <stop offset=".79" stop-color="#fe7615"/>
+    <stop offset=".86" stop-color="#d8d8d4"/>
+    <stop offset="1" stop-color="#666"/>
+  </linearGradient>
+</defs>
+<g fill="#101010" stroke="url(#wire)" stroke-width="1.45" stroke-linejoin="round"><ellipse cx="145" cy="110" rx="51" ry="73" transform="rotate(24 145 110)" fill="none"/>
+<ellipse cx="155" cy="110" rx="51" ry="73" transform="rotate(24 155 110)" fill="none"/>
+<ellipse cx="165" cy="110" rx="51" ry="73" transform="rotate(24 165 110)" fill="none"/>
+<ellipse cx="175" cy="110" rx="51" ry="73" transform="rotate(24 175 110)" fill="none"/>
+<ellipse cx="185" cy="110" rx="51" ry="73" transform="rotate(24 185 110)" fill="none"/>
+<ellipse cx="195" cy="110" rx="51" ry="73" transform="rotate(24 195 110)" fill="none"/>
+<ellipse cx="205" cy="110" rx="51" ry="73" transform="rotate(24 205 110)" fill="none"/>
+<ellipse cx="215" cy="110" rx="51" ry="73" transform="rotate(24 215 110)" fill="none"/>
+<ellipse cx="225" cy="110" rx="51" ry="73" transform="rotate(24 225 110)" fill="none"/>
+<ellipse cx="235" cy="110" rx="51" ry="73" transform="rotate(24 235 110)" fill="none"/>
+<ellipse cx="245" cy="110" rx="51" ry="73" transform="rotate(24 245 110)" fill="none"/>
+<ellipse cx="255" cy="110" rx="51" ry="73" transform="rotate(24 255 110)" fill="none"/></g>
+</svg>

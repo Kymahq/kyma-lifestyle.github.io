@@ -1,3 +1,4 @@
+import { illustrations } from "./illustrations.js";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { marked } from "marked";
@@ -9,6 +10,7 @@ import {
   demoLink,
   home,
   guideList,
+  illustration,
   trust,
   book,
 } from "./layout.js";
@@ -27,12 +29,13 @@ const icons = new Set([
   "globe",
   "message-circle",
   "arrow-left-right",
-  "circle-check",
 ]);
 const write = (file, content) => {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, content.trim() + "\n");
 };
+for (const [id, svg] of illustrations)
+  write("assets/products/" + id + ".svg", svg);
 const site = {
   "@type": "Organization",
   name: "Kyma",
@@ -110,6 +113,7 @@ function collection(folder) {
         if (!data[field]) throw Error(file + " needs " + field);
       return {
         ...data,
+        slug: file.slice(0, -3),
         url: "/" + folder + "/" + file.replace(".md", "") + "/",
         html: marked.parse(body),
       };
@@ -119,11 +123,11 @@ function collection(folder) {
 const guides = collection("guides");
 const products = collection("products");
 const solutions = collection("solutions");
-const intro = (topic, title, description, action = "") =>
-  `<div class="page-intro"><div class="wrap"><span class="eyebrow">${esc(topic)}</span><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div></div>`;
+const intro = (title, description, action = "", art = "") =>
+  `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>${art}</div></div>`;
 page(
   "/",
-  "The AI front office for financial product sales",
+  "The AI front office for financial sales",
   "Kyma helps banks, NBFCs and insurers build AI-guided applications on the web and WhatsApp, connect existing systems and measure completion.",
   home(guides),
 );
@@ -132,7 +136,6 @@ page(
   "Guides for financial teams",
   "Practical guides to building, measuring and improving digital applications for financial products.",
   intro(
-    "Resources",
     "Guides for financial teams",
     "Field notes on application design, financial sales and AI discovery from the Kyma team.",
   ) + `<section class="wrap band">${guideList(guides)}</section>`,
@@ -142,7 +145,7 @@ for (const item of guides) {
     item.url,
     item.title,
     item.description,
-    `<article class="prose article"><a class="eyebrow" href="/guides/">Guides / ${esc(item.topic)}</a><h1>${esc(item.title)}</h1><p class="byline">Kyma team · ${Math.ceil(item.html.split(/\s+/).length / 195)} min read</p>${item.html}</article>`,
+    `<article class="prose article"><h1>${esc(item.title)}</h1><p class="byline">Kyma team · <a href="/guides/">Guides</a> · ${Math.ceil(item.html.split(/\s+/).length / 195)} min read</p>${item.html}</article>`,
     { article: true },
   );
 }
@@ -154,7 +157,14 @@ for (const item of [...products, ...solutions]) {
     item.url,
     item.title,
     item.description,
-    intro(item.topic, item.title, item.description, action) +
+    intro(
+      item.name ? "Kyma " + item.name : item.title,
+      item.description,
+      action,
+      illustrations.some(([id]) => id === item.slug) && item.name
+        ? illustration(item.slug)
+        : "",
+    ) +
       `
     <div class="wrap detail"><article class="prose">${item.html}</article>
     <aside><strong>Explore the platform</strong>${products
@@ -182,22 +192,19 @@ for (const [key, title] of [
     { close: false },
   );
 }
-for (const [key, topic, title, desc] of [
+for (const [key, title, desc] of [
   [
     "about",
-    "Company",
     "About Kyma",
     "We build software that helps financial institutions guide people through decisions and applications that can be hard to navigate alone.",
   ],
   [
     "security",
-    "Trust",
     "Security at Kyma",
     "How Kyma works with financial institutions to handle customer information and support security reviews.",
   ],
   [
     "careers",
-    "Careers",
     "Build with Kyma",
     "Join a small team building AI systems for financial services. Work directly with the founders on the software behind real applications.",
   ],
@@ -206,7 +213,7 @@ for (const [key, topic, title, desc] of [
     "/" + key + "/",
     title,
     desc,
-    intro(topic, title, desc) +
+    intro(title, desc) +
       read("_source/pages/" + key + ".html") +
       (key === "about" ? trust() : ""),
     { close: key !== "careers" },

@@ -20,6 +20,12 @@ order: 5
 
 Use one clear answer up front, a practical workflow, an example, and a link to the relevant product or interactive demo. The template supplies the H1 and Kyma team byline. Use H2 for sections. The first three guides by ascending order appear on the homepage. A product also needs a short `name`. Products and solutions require a `guide` path and may include a `demo` key (loan, card or insurance) with a `label`. Use trusted Markdown only, since it can contain HTML.
 
+## Visual style
+
+Use the original black prism artwork and silver mark with Instrument Sans and sentence case. Give each page one clear heading. Include release status in the description when a capability is still in development or on the roadmap. Use the existing templates for product details and guides. Illustrations are optional and live in `_source/illustrations.js`, keyed by the product filename without the extension.
+
+Use motion to show what the visitor changed. Keep labels readable throughout, give keyboard and touch users the same actions and check the result with reduced motion enabled.
+
 ## Review
 
 Run the build and checks in the README. Inspect the rendered page on narrow and wide screens. Check the sitemap, relevant guide and product links, and any changed journey. Include source and generated pages in the same branch. Share the preview, factual questions and validation results with the reviewer.

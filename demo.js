@@ -58,6 +58,8 @@ const nodeIcons = [
 ];
 const icon = (name) =>
   `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
+const check =
+  '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="m7.5 12 3 3 6-6" pathLength="1"/></svg>';
 const log = $("#log"),
   replies = $("#responses"),
   inspector = $("#inspector");
@@ -86,11 +88,49 @@ function say(text, type = "assistant") {
 function event(name) {
   window.gtag?.("event", "demo_" + name, { journey: scenario.id });
 }
+// Keep each underline attached to its button when the type or layout changes.
+function alignIndicator(group) {
+  const current = group.querySelector('[aria-pressed="true"]');
+  const left = current.offsetLeft;
+  const right = group.clientWidth - left - current.offsetWidth;
+  group.classList.toggle(
+    "backwards",
+    left < parseFloat(group.style.getPropertyValue("--start")),
+  );
+  group.style.setProperty("--start", left + "px");
+  group.style.setProperty("--end", right + "px");
+}
+
+for (const group of document.querySelectorAll(".cases, .views")) {
+  new ResizeObserver(() => alignIndicator(group)).observe(group);
+}
+
+// Render only the new value as text. The outgoing digits are decorative.
+function rollCount(element, value) {
+  const before = element.textContent;
+  const after = String(value);
+  if (before === after) return;
+  element.setAttribute("aria-label", after);
+  element.replaceChildren(
+    ...Array.from(after, (digit, i) => {
+      const slot = document.createElement("span");
+      slot.setAttribute("aria-hidden", "true");
+      slot.textContent = digit;
+      if (digit !== before[i]) slot.dataset.before = before[i];
+      return slot;
+    }),
+  );
+}
+
 function renderStudio() {
   document
     .querySelectorAll("[data-view]")
     .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.view === view));
+  alignIndicator($(".views"));
   if (view === 0) {
+    const previous = inspector.querySelectorAll(".node.done").length;
+    const completed = stage === 4 ? 5 : stage;
+    const draw = inspector.querySelector(".nodes") && completed > previous;
     const labels = [
       ["Understand intent", scenario.name],
       ["Collect details", first || scenario.field],
@@ -103,20 +143,29 @@ function renderStudio() {
       labels
         .map(
           ([name, hint], i) =>
-            `<li class="node ${stage === i ? "active" : stage > i ? "done" : ""}" ${stage === i ? 'aria-current="step"' : ""}>
+            `<li class="node ${i < completed ? "done" + (draw && i >= previous ? " draw" : "") : stage === i ? "active" : ""}" ${stage === i ? 'aria-current="step"' : ""}>
       <span>${icon(nodeIcons[i])}</span><div>${name}<small>${hint}</small></div>
-      ${stage > i || (stage === 4 && i === 4) ? icon("circle-check") : stage === i ? "<i></i>" : ""}</li>`,
+      ${i < completed ? check : ""}</li>`,
         )
         .join("") +
       "</ol>";
   } else if (view === 1) {
-    const counts = [119, 94, 73, 61, 52].map(
-      (n, i) => n + Number(i <= reached),
-    );
-    inspector.innerHTML = `<div class="report"><h3>Application funnel</h3><p>Illustrative data including your session</p>
-      ${funnel.map((name, i) => `<div class="metric"><span>${name}</span><strong>${counts[i]}</strong><div><b style="width:${(100 * counts[i]) / counts[0]}%"></b></div></div>`).join("")}
-      <small>Your session · ${paused ? "Paused at consent" : funnel[stage]}</small></div>`;
-  } else {
+    const baseline = [119, 94, 73, 61, 52];
+    const counts = baseline.map((n, i) => n + Number(i <= reached));
+    if (!inspector.querySelector(".metric")) {
+      inspector.innerHTML = `<div class="report"><h3>Application funnel</h3><p>Sample data including your session</p>
+        ${funnel.map((name) => `<div class="metric"><span>${name}</span><strong></strong><div><b></b></div></div>`).join("")}
+        <small></small></div>`;
+    }
+    inspector.querySelectorAll(".metric").forEach((row, i) => {
+      const counter = row.querySelector("strong");
+      if (!counter.textContent) counter.textContent = baseline[i];
+      rollCount(counter, counts[i]);
+      row.querySelector("b").style.width = (100 * counts[i]) / counts[0] + "%";
+    });
+    inspector.querySelector("small").textContent =
+      "Your session · " + (paused ? "Paused at consent" : funnel[stage]);
+  } else if (!inspector.querySelector("form")) {
     inspector.innerHTML = `<form class="report"><h3>Configure this journey</h3><p>Choose how to guide the applicant.</p>
       <label>Starting channel<select name="channel"><option>Web</option><option>WhatsApp</option></select></label>
       <label>Guidance<select name="guidance"><option>Explain on request</option><option>Explain upfront</option></select></label>
@@ -257,6 +306,7 @@ function restart(settings = { whatsapp: false, upfront: false }) {
   document
     .querySelectorAll("[data-case]")
     .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.case === index));
+  alignIndicator($(".cases"));
   config = settings;
   whatsapp = config.whatsapp;
   first = second = "";
@@ -270,6 +320,7 @@ function restart(settings = { whatsapp: false, upfront: false }) {
 document.querySelectorAll("[data-case]").forEach(
   (b) =>
     (b.onclick = () => {
+      if (index === +b.dataset.case) return;
       index = +b.dataset.case;
       view = 0;
       restart();
@@ -278,6 +329,7 @@ document.querySelectorAll("[data-case]").forEach(
 document.querySelectorAll("[data-view]").forEach(
   (b) =>
     (b.onclick = () => {
+      if (view === +b.dataset.view) return;
       view = +b.dataset.view;
       renderStudio();
     }),
