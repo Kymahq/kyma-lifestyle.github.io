@@ -88,7 +88,7 @@ function page(
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 <script defer src="/script.js"></script>
-${url === "/" ? '<script defer src="/demo.js"></script>' : ""}
+${url === "/" ? '<script defer src="/hero.js"></script><script defer src="/campaigns.js"></script><script defer src="/demo.js"></script>' : ""}
 </head>
 <body class="${url === "/" ? "homepage" : "inner"}">
 ${header}
@@ -127,9 +127,9 @@ const intro = (title, description, action = "", art = "") =>
   `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>${art}</div></div>`;
 page(
   "/",
-  "The AI front office for financial sales",
+  "Make financial products easier to buy",
   "Kyma helps banks, NBFCs and insurers build AI-guided applications on the web and WhatsApp, connect existing systems and measure completion.",
-  home(guides),
+  home(guides, read("_source/pages/campaigns.html")),
 );
 page(
   "/guides/",

@@ -263,55 +263,54 @@ nav.open {
   width: 16px;
 }
 
-/* The image already contains Kyma's prism, grain and warm highlights. */
-.stage {
-  background: var(--prism) center/cover;
-  overflow: hidden;
-}
-.intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 116px 0 50px;
-  min-height: clamp(600px, 50vw, 760px);
-}
-.pitch {
-  width: 60%;
+/* Light passes through Kyma's mark from a question to an application field. */
+.hero {
   position: relative;
-  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(143px, 11vw, 188px) 0 36px;
 }
-.intro h1 {
-  font-size: min(5vw, 69px);
-  line-height: 1.09;
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--prism) center/cover;
+  opacity: 0.58;
+  mask-image: linear-gradient(black 35%, transparent 92%);
+}
+.pitch h1 {
+  font-size: clamp(3.2rem, 6.1vw, 98px);
+  line-height: 1.04;
   font-weight: 500;
 }
-.intro h1 span {
+.pitch h1 span {
   display: block;
   color: var(--silver);
 }
-.intro p {
-  font-size: clamp(1.08rem, 1.46vw, 1.27rem);
-  max-width: min(90%, 535px);
-  margin: 24px 0 32px;
+.pitch p {
+  font-size: clamp(1.08rem, 1.35vw, 1.35rem);
   color: #ccc;
+  max-width: 64ch;
+  margin: 22px auto 27px;
+  text-wrap: balance;
 }
-.actions {
-  gap: 34px;
+.actions,
+.trust,
+.choices {
+  justify-content: center;
+  gap: 32px;
 }
 .trust {
-  margin: 42px auto 0;
-  justify-content: center;
-  gap: 26px;
+  margin: 38px auto 0;
   width: fit-content;
   color: var(--muted);
-}
-.pitch .trust {
-  margin: 40px 0 0;
 }
 .trust b {
   gap: 8px;
   font-weight: 450;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .trust .icon {
   font-size: 1.1rem;
@@ -319,48 +318,417 @@ nav.open {
 .trust:hover {
   color: white;
 }
-.phone {
+.prism {
   position: relative;
-  width: 40%;
-  flex: none;
-  aspect-ratio: 0.86;
-  font-size: clamp(0.85rem, 1.14vw, 1.05rem);
+  margin: 12px auto 0;
+  --height: clamp(258px, 21vw, 350px);
 }
-.figure {
+.prism canvas {
   position: absolute;
-  height: 100%;
-  width: auto;
+  width: 100%;
+  left: 0;
+  top: 0;
+  height: var(--height);
+  pointer-events: none;
+}
+.exchange {
+  width: min(1040px, 78%);
+  margin: auto;
+  height: var(--height);
+  display: grid;
+  align-items: center;
+  position: relative;
+}
+.crystal {
+  position: absolute;
   left: 50%;
-  transform: translateX(-50%) scaleX(-1);
+  top: 50%;
+  translate: -50% -50%;
+  width: clamp(78px, 7.6vw, 120px);
+  filter: drop-shadow(0 0 18px #fff6);
 }
-.mark {
-  position: absolute;
-  width: 14%;
-  left: 40%;
-  top: 40%;
-  transform: rotate(10deg);
+.example:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 160px;
 }
-.phone span {
-  position: absolute;
-  max-width: 49%;
-  padding: 0.95em 1.15em;
+.ask,
+.result {
+  text-align: left;
+  width: clamp(270px, 23vw, 340px);
+  padding: 21px 24px;
+  background: #171716df;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px #fff3,
+    inset 0 0 0 1px #ffffff12,
+    0 22px 44px #0006;
+  border-radius: 14px;
+}
+.ask {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.42;
+  font-size: clamp(1rem, 1.2vw, 1.22rem);
+  text-wrap: pretty;
+}
+.ask .icon {
+  margin-top: 0.13em;
+  color: var(--silver);
+}
+.result {
+  font-size: clamp(0.83rem, 1vw, 1rem);
+  color: var(--silver);
   line-height: 1.4;
+}
+.result strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1.6rem, 2.1vw, 2.2rem);
+  font-weight: 520;
+  color: white;
+  margin: 3px 0 6px;
+}
+.result .icon {
+  width: 24px;
+  height: 24px;
+  color: #c6df98;
+}
+.choices:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+}
+.choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-weight: 500;
-  border-radius: 10px;
-  box-shadow: 0 8px 30px #0004;
-  text-wrap: balance;
+  font-size: 0.96rem;
+  color: var(--muted);
+  min-height: 44px;
+  position: relative;
+  transition: color 0.25s;
 }
-.question {
-  bottom: 64%;
+.choices button[aria-pressed="true"],
+.choices button:hover {
+  color: white;
+}
+.choices button::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
   right: 0;
-  background: #282828ed;
-  backdrop-filter: blur(15px);
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform 0.25s var(--ease);
 }
-.answer {
-  left: -2%;
-  top: 59%;
-  background: #f4f4f3;
+.choices button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.choices .icon {
+  width: 18px;
+}
+.lit .ask {
+  animation: appear 0.42s var(--ease) both;
+}
+.lit .result {
+  animation: appear 0.5s 0.94s var(--ease) both;
+}
+.lit .result .icon {
+  animation: stamp 0.45s 1.29s var(--ease) both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+@media (max-width: 1050px) {
+  .exchange {
+    width: 90%;
+  }
+  .ask,
+  .result {
+    width: 245px;
+    padding: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    padding: 108px 0 20px;
+  }
+  .pitch h1 {
+    font-size: min(8.15vw, 54px);
+    line-height: 1.07;
+  }
+  .pitch h1 span {
+    display: inline;
+    color: white;
+  }
+  .pitch p {
+    font-size: 1rem;
+    margin: 18px auto 22px;
+    max-width: 460px;
+    text-wrap: pretty;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .actions .button {
+    font-size: 0.91rem;
+    gap: 7px;
+  }
+  .actions .primary {
+    padding: 0 14px;
+  }
+  .prism {
+    --height: 336px;
+    margin-top: 18px;
+  }
+  .exchange {
+    width: min(90%, 410px);
+  }
+  .example:not([hidden]) {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 112px;
+    height: 100%;
+  }
+  .ask,
+  .result {
+    width: 100%;
+    font-size: 0.94rem;
+    padding: 13px 18px;
+  }
+  .result {
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  .result strong {
+    justify-content: center;
+    font-size: 1.34rem;
+    gap: 10px;
+    margin: 1px 0;
+  }
+  .result .icon {
+    width: 19px;
+  }
+  .crystal {
+    width: 62px;
+  }
+  .choices {
+    gap: 18px;
+  }
+  .choices button {
+    font-size: 0.86rem;
+  }
+  .choices .icon {
+    display: none;
+  }
+  .trust {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 380px) {
+  .choices {
+    gap: 12px;
+  }
+  .choices button {
+    font-size: 0.78rem;
+  }
+  .actions .demo-link .icon {
+    display: none;
+  }
+}
+@media (min-width: 741px) and (max-height: 850px) {
+  .hero {
+    padding-top: clamp(112px, 15vh, 132px);
+    padding-bottom: 24px;
+  }
+  .pitch h1 {
+    font-size: min(5.8vw, 9vh);
+  }
+  .pitch p {
+    margin: 18px auto 22px;
+    font-size: 1.1rem;
+  }
+  .prism {
+    --height: clamp(186px, 29vh, 244px);
+  }
+  .hero .trust {
+    margin-top: 24px;
+  }
+}
+/* Existing campaign playback from main */
+.campaign-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: start;
+}
+.campaign-grid {
+  display: grid;
+  gap: 6px;
+}
+.demo-tab {
+  padding: 19px 24px;
+  text-align: left;
+  border-radius: 9px;
+}
+.demo-tab h3 {
+  font-size: 1.19rem;
+}
+.demo-tab p {
+  font-size: 0.96rem;
+  margin-top: 6px;
+}
+.demo-tab:hover {
+  background: #111;
+}
+.demo-tab.active {
+  background: var(--silver);
+  color: black;
+}
+.demo-tab.active p {
+  color: #333;
+}
+.chat-container {
+  background: var(--panel);
+  padding: 24px;
+  border-radius: 12px;
+}
+.chat-header,
+.stage-ribbon,
+.offer-row,
+.flow-field,
+.consent-actions,
+.typing-indicator {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.chat-header img {
+  width: 26px;
+}
+.stage-ribbon,
+.flow-field,
+.offer-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.stage-ribbon {
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.stage.active,
+.stage.done {
+  color: #ffb474;
+}
+.chat-messages {
+  height: 375px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-right: 5px;
+}
+.chat-message {
+  display: flex;
+  margin: 12px 0;
+}
+.chat-message.user {
+  justify-content: flex-end;
+}
+.message-bubble,
+.typing-indicator {
+  background: #292929;
+  max-width: 90%;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+}
+.user .message-bubble {
+  background: var(--silver);
   color: #111;
+}
+.chat-message.system,
+.chat-divider-row {
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.flow-card,
+.offer-card {
+  width: 100%;
+}
+.flow-field,
+.offer-row,
+.consent-actions,
+.flow-submit {
+  margin-top: 12px;
+}
+.offer-tag,
+.flow-field,
+.offer-meta,
+.consent-actions {
+  font-size: 0.85rem;
+  color: var(--silver);
+}
+.consent-btn,
+.flow-submit {
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  animation: blink 1s infinite alternate;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+@media (max-width: 900px) {
+  .campaign-showcase {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .campaign-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo-tab {
+    padding: 14px;
+  }
+  .demo-tab p {
+    display: none;
+  }
+  .demo-tab h3 {
+    font-size: 0.98rem;
+  }
+  .chat-container {
+    padding: 16px;
+  }
 }
 
 /* Interactive application */
@@ -1006,22 +1374,6 @@ footer {
   .wrap {
     width: 90%;
   }
-  .intro {
-    min-height: 550px;
-  }
-  .phone span {
-    max-width: 58%;
-    font-size: 0.83rem;
-  }
-  .question {
-    right: -5%;
-  }
-  .answer {
-    left: -6%;
-  }
-  .actions {
-    gap: 24px;
-  }
   .views {
     gap: 16px;
   }
@@ -1090,15 +1442,8 @@ footer {
   #toggle[aria-expanded="true"] svg:first-child {
     display: none;
   }
-  .intro p {
-    font-size: 1rem;
-    margin: 18px 0 26px;
-  }
   .actions .button {
     font-size: 0.93rem;
-  }
-  .phone span {
-    font-size: 0.77rem;
   }
   .workspace,
   .detail {
@@ -1146,43 +1491,6 @@ footer {
 @media (max-width: 740px) {
   :root {
     --prism: url(/assets/brand/bg-prism-mobile.webp);
-  }
-  .intro {
-    display: block;
-    text-align: center;
-    padding: 114px 0 0;
-  }
-  .pitch {
-    width: 100%;
-  }
-  .intro h1 {
-    font-size: min(9.45vw, 54px);
-  }
-  .intro p {
-    max-width: 480px;
-    text-wrap: balance;
-  }
-  .actions,
-  .pitch .trust {
-    justify-content: center;
-  }
-  .pitch .trust {
-    margin: 26px auto 0;
-  }
-  .phone {
-    width: min(92%, 380px);
-    margin: auto;
-    text-align: left;
-  }
-  .phone span {
-    font-size: 0.815rem;
-    max-width: 54%;
-  }
-  .answer {
-    left: -3%;
-  }
-  .question {
-    right: -3%;
   }
   .features,
   .team-grid,
@@ -1276,9 +1584,6 @@ footer {
   }
   .actions .primary {
     padding: 0 15px;
-  }
-  .actions {
-    gap: 18px;
   }
   .trust {
     gap: 18px;
@@ -1385,9 +1690,6 @@ footer {
   }
   .cases {
     gap: 10px;
-  }
-  .phone span {
-    font-size: 0.76rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

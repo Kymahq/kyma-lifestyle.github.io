@@ -27,4 +27,6 @@ Point your agent at [the editorial workflow](_source/editorial.md). Use a featur
 
 ## Demo checks
 
-Use Personal loan, Credit card and Insurance. Switch channel after the first answer and verify the second question persists. Edit an answer, decline consent and confirm the funnel remains at 52 submissions. Resume, submit and check it reaches 53. Configure WhatsApp and upfront guidance and confirm the restarted flow explains the second field. Figures are synthetic. The separate agent permission example is a roadmap concept.
+On the homepage, switch the three hero examples. Scroll to the campaign demo and check each of the four conversations. With reduced motion enabled, the selected transcript is available immediately.
+
+Follow the application links from product or solution pages (for example `/?journey=loan#demo`). Use Personal loan, Credit card and Insurance. Switch channel after the first answer and verify the second question persists. Edit an answer, decline consent and confirm the funnel remains at 52 submissions. Resume, submit and check it reaches 53. Configure WhatsApp and upfront guidance and confirm the restarted flow explains the second field. Figures are synthetic. The separate agent permission example is a roadmap concept.

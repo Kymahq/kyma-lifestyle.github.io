@@ -23,7 +23,7 @@ This is a design direction. The access model and supported agent integrations ar
 
 ## What teams can use today
 
-Use [customer-facing interfaces](/products/interface/) to guide people directly on the web and WhatsApp. The [interactive demo](/#demo) shows how a customer can review details, decline consent and return to an application.
+Use [customer-facing interfaces](/products/interface/) to guide people directly on the web and WhatsApp. The [interactive demo](/?journey=loan#demo) shows how a customer can review details, decline consent and return to an application.
 
 ## Try a permission check
 

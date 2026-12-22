@@ -1,3 +1,4 @@
+import { hero } from "./hero.js";
 export const booking = "https://cal.com/kymavatsal/30min";
 export const icon = (name) =>
   `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
@@ -54,7 +55,7 @@ const groups = {
   ],
   Resources: [
     ["Guides", "/guides/", "book-open", "Practical notes for financial teams"],
-    ["Interactive demo", "/#demo", "circle-play", "Try a sample application"],
+    ["Campaign demo", "/#demo", "circle-play", "Watch a sales conversation"],
     ["Security", "/security/", "shield-check", "Trust and data handling"],
   ],
   Company: [
@@ -96,22 +97,11 @@ export function trust() {
 export function guideList(articles) {
   return `<div class="reading">${articles.map((g) => `<a href="${g.url}"><h3>${g.title}</h3><p>${g.description}</p>${icon("arrow-up-right")}</a>`).join("")}</div>`;
 }
-export function home(guides) {
-  return `<div class="hero"><div class="stage"><div class="intro wrap">
-<div class="pitch">
-<h1>The AI front office <span>for financial sales</span></h1>
-<p>Kyma helps banks, NBFCs and insurers guide customers from their first question to a completed application on the web and WhatsApp.</p>
-<div class="actions">${demoLink("Try the demo")}<a class="button secondary" href="#products">Explore products ${icon("arrow-down")}</a></div>
-${trust()}
-</div>
-<div class="phone" aria-hidden="true">
-  <img class="figure" src="/assets/brand/hero-mask-figure.webp" width="736" height="1180" fetchpriority="high" alt="">
-  <img class="mark" src="/assets/brand/kyma-mark-light.svg" alt="">
-  <span class="question">Can I apply for a loan here?</span>
-  <span class="answer">Yes. How much would you like to borrow?</span>
-</div>
-</div></div>
-<section class="wrap" id="demo" aria-label="Interactive demo using fictional data" tabindex="-1">
+export function home(guides, campaigns) {
+  return `${hero(icon, demoLink, trust)}
+<div class="wrap" id="demo" tabindex="-1">
+${campaigns}
+<section id="practice" hidden aria-label="Interactive demo using fictional data">
 <div class="demo-title"><h2>Try a sample application</h2><p>Choose a reply to see how the journey changes.</p></div>
 <div class="console"><div class="toolbar">
 <div class="cases" role="group" aria-label="Demo product">
