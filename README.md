@@ -27,7 +27,7 @@ Point your agent at [the editorial workflow](_source/editorial.md). Use a featur
 
 ## Demo checks
 
-Compare [A, one loan in focus](http://localhost:3000/?hero=a) and [B, all products](http://localhost:3000/?hero=b). B is the default. The query parameter only selects a view for review. There is no random assignment or experiment tracking. The markup is in `_source/hero.js`. Check the first frame, replay and immediate scrolling on desktop and mobile. With reduced motion enabled, the scene is static and Replay is hidden.
+The homepage prism is inline SVG in `_source/hero.js`, built from the outline in `assets/brand/kyma-mark-dark.svg`. Check the single incoming ray and the spectrum on desktop and mobile. Click or tap the prism or focus it and press Enter to replay. Scrolling works immediately. With reduced motion enabled the artwork is static.
 
 Scroll to the campaign demo and check each of the four conversations. With reduced motion enabled, the selected transcript is available immediately.
 
