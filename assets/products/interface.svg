@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+<defs>
+  <linearGradient id="wire" x2="1" y2=".55">
+    <stop stop-color="#777"/>
+    <stop offset=".32" stop-color="white"/>
+    <stop offset=".56" stop-color="#888"/>
+    <stop offset=".72" stop-color="#f5ebdc"/>
+    <stop offset=".79" stop-color="#fe7615"/>
+    <stop offset=".86" stop-color="#d8d8d4"/>
+    <stop offset="1" stop-color="#666"/>
+  </linearGradient>
+</defs>
+<g fill="#101010" stroke="url(#wire)" stroke-width="1.45" stroke-linejoin="round"><rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 148) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 138) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 128) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 118) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 108) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 98) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 88) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 78) scale(1 .54) rotate(45)" />
+<rect x="-65" y="-65" width="130" height="130" rx="18" transform="translate(200 68) scale(1 .54) rotate(45)" /></g>
+</svg>
