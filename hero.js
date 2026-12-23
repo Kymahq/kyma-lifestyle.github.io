@@ -1,6 +1,7 @@
 (() => {
   const hero = document.querySelector(".hero");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const beam = hero.querySelector(".incident i");
   const examples = [...hero.querySelectorAll(".pulse-example")];
   const [previous, next, control] = hero.querySelectorAll(
     ".example-controls button",
@@ -16,6 +17,7 @@
       "aria-label",
       paused ? "Resume animation" : "Pause animation",
     );
+    hero.classList.toggle("show-example", paused);
     hero.classList.toggle("paused", paused || document.hidden || offscreen);
     counter.setAttribute(
       "aria-live",
@@ -33,11 +35,27 @@
 
   // Follow the actual light animation so pausing or leaving the page never
   // lets a separate carousel timer drift away from the pulse.
-  hero
-    .querySelector(".incident i")
-    .addEventListener("animationiteration", () => {
-      if (!paused && !motion.matches) show(1);
-    });
+  beam.addEventListener("animationiteration", () => {
+    if (!paused && !motion.matches) {
+      show(1);
+      syncPulse();
+    }
+  });
+
+  // New captions and a change of layout can start CSS animations mid-cycle.
+  function syncPulse() {
+    const [pulse] = beam.getAnimations();
+    if (!pulse) return;
+    for (const element of hero.querySelectorAll(
+      ".emission i, .pulse-example:not([hidden])",
+    )) {
+      for (const animation of element.getAnimations({ subtree: true })) {
+        if (pulse.startTime === null) animation.currentTime = pulse.currentTime;
+        else animation.startTime = pulse.startTime;
+      }
+    }
+  }
+  matchMedia("(min-width: 841px)").addEventListener("change", syncPulse);
 
   function browse(step) {
     paused = true;

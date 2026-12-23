@@ -420,18 +420,14 @@ nav.open {
   left: 0;
   width: 100%;
   transform-origin: left;
-  --start: calc(var(--size) * 0.235);
   --tail: min(15vw, 190px);
   --tone: #9cfbff;
-  transform: rotate(1deg);
 }
 .emission.warm {
   --tone: #ffc388;
-  transform: rotate(-6deg);
 }
 .emission.cool {
   --tone: #d1a0ff;
-  transform: rotate(8deg);
 }
 .core {
   left: 11.5%;
@@ -513,8 +509,7 @@ nav.open {
 .emission i::before {
   height: 2px;
 }
-/* Text is anchored beside the optical paths so it stays still while the
-   highlights travel. The narrow layout reads from top to bottom. */
+/* Static and paused views keep the full example available to read. */
 .pulse-stage {
   width: 100%;
   display: grid;
@@ -653,16 +648,6 @@ nav.open {
       #0001 85%
     );
   }
-  .emission {
-    width: 22vw;
-    transform: rotate(0deg);
-  }
-  .emission.warm {
-    transform: rotate(-9.8deg);
-  }
-  .emission.cool {
-    transform: rotate(9.8deg);
-  }
 }
 @media (max-width: 840px) {
   .hero {
@@ -750,94 +735,147 @@ nav.open {
     row-gap: 5px;
   }
 }
+/* The light and its caption share a path. The origin for the white pulse is
+   the entry facet. All three coloured pulses start at the centre of the fan. */
 @media (prefers-reduced-motion: no-preference) {
+  .hero {
+    --entry: calc(50vw - var(--size) * 0.385);
+    --fan: calc(var(--size) * 0.235);
+    --spread: clamp(48px, 3.8vw, 84px);
+  }
+  .incident i,
+  .emission i {
+    transform-origin: right center;
+  }
   .incident i {
+    --arrival-opacity: 1;
+    --arrival-size: 1;
+    left: 0;
     animation: arrive var(--cycle) linear infinite;
   }
   .core i {
     animation: refract var(--cycle) linear infinite;
   }
-  .emission i {
-    animation: scatter var(--cycle) linear infinite;
+
+  .emission.warm,
+  .gains li:first-child {
+    --branch: -1;
+    --delay: 0s;
   }
-  .emission.warm i {
-    animation-delay: -0.14s;
-  }
-  .emission.cool i {
-    animation-delay: 0.14s;
-  }
-  .request {
-    animation: enquiry var(--cycle) ease infinite;
-  }
-  .gains li,
-  .conversion > strong {
-    animation: resolve var(--cycle) ease infinite both;
-  }
-  .gains .icon {
-    animation: glow var(--cycle) ease infinite;
-  }
-  .gains li:nth-child(2) .icon,
+  .emission:not(.warm, .cool),
   .gains li:nth-child(2) {
-    animation-delay: 0.14s;
+    --branch: 0;
+    --delay: 0.12s;
   }
-  .gains li:nth-child(3) .icon,
-  .gains li:nth-child(3) {
-    animation-delay: 0.28s;
+  .emission.cool,
+  .gains li:last-child {
+    --branch: 1;
+    --delay: 0.24s;
+  }
+  .emission i {
+    --rise: calc(var(--branch) * var(--spread));
+    animation: scatter var(--cycle) linear var(--delay) infinite both;
   }
   .conversion > strong {
-    animation-delay: 0.42s;
-  }
-  .hero.ready .pulse-example:not([hidden]) > * {
-    transition: opacity 0.26s ease-out;
-  }
-  @starting-style {
-    .hero.ready .pulse-example:not([hidden]) > * {
-      opacity: 0.25;
-    }
+    animation: close-sale var(--cycle) ease infinite;
   }
   .hero:not(.ready) *,
   .hero.paused * {
     animation-play-state: paused !important;
   }
-  .hero.paused .gains li,
-  .hero.paused .conversion > strong,
-  .hero.paused .request {
-    opacity: 1 !important;
+}
+
+@media (min-width: 841px) and (prefers-reduced-motion: no-preference) {
+  .hero.ready .request {
+    --angle: -5deg;
+    /* Align the centre of the copy with the spot below it on the sloping ray. */
+    translate: calc(var(--entry) - 19.35vw) 0;
+    text-align: center;
+    transform-origin: 50% calc(100% + var(--size) * 0.057);
+    animation: arrive var(--cycle) linear infinite;
+  }
+  .request .icon {
+    margin-inline: auto;
+  }
+  .hero.ready .gains li {
+    --rise: calc(var(--branch) * var(--spread));
+    /* Offset the static reading layout to the same origin as the light,
+       leaving room for a glint before each icon. */
+    translate: calc(var(--size) * 0.02 - 21.5vw + 1.85vw) calc(-1 * var(--rise));
+    transform-origin: -1.85vw 50%;
+    animation: scatter var(--cycle) linear var(--delay) infinite both;
+  }
+  .emission i::before {
+    transform: translateY(-50%) rotate(calc(var(--branch) * 9deg));
+    transform-origin: right;
+  }
+  .hero.show-example .request,
+  .hero.show-example .gains li {
+    translate: none;
     transform: none !important;
+    opacity: 1 !important;
   }
 }
+@media (max-width: 840px) and (prefers-reduced-motion: no-preference) {
+  /* The text stays in its reading order above and below the prism. */
+  .hero {
+    --spread: 5vw;
+  }
+  .emission i {
+    animation-name: mobile-scatter;
+  }
+  .gains .icon {
+    animation: glow var(--cycle) ease var(--delay) infinite;
+  }
+}
+
+/* A slow middle section gives the words time to be read. The pulse is already
+   rotated by its beam. Only its caption needs the matching angle. */
 @keyframes arrive {
   0% {
-    transform: translateX(0);
-    opacity: 0.5;
+    opacity: 0;
+    transform: rotate(var(--angle, 0deg)) translateX(calc(-1 * var(--entry)))
+      rotate(calc(-1 * var(--angle, 0deg))) scale(0.5);
+    animation-timing-function: cubic-bezier(0.16, 0.67, 0.3, 0.95);
   }
   7% {
     opacity: 1;
+    transform: rotate(var(--angle, 0deg))
+      translateX(calc(14.5vw - var(--entry)))
+      rotate(calc(-1 * var(--angle, 0deg))) scale(1);
   }
-  20% {
-    transform: translateX(100%);
+  32% {
     opacity: 1;
+    transform: rotate(var(--angle, 0deg)) translateX(calc(22vw - var(--entry)))
+      rotate(calc(-1 * var(--angle, 0deg))) scale(1);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.54);
   }
-  23%,
+  40% {
+    opacity: var(--arrival-opacity, 0);
+    transform: rotate(var(--angle, 0deg)) translateX(0)
+      rotate(calc(-1 * var(--angle, 0deg))) scale(var(--arrival-size, 0.12));
+  }
+  42%,
   100% {
-    transform: translateX(100%);
     opacity: 0;
+    transform: rotate(var(--angle, 0deg)) translateX(0)
+      rotate(calc(-1 * var(--angle, 0deg))) scale(var(--arrival-size, 0.12));
   }
 }
 @keyframes refract {
   0%,
-  18% {
+  36% {
     transform: translateX(0);
     opacity: 0;
   }
-  22% {
+  40% {
     opacity: 1;
   }
-  33% {
+  48% {
     transform: translateX(100%);
     opacity: 1;
   }
-  40%,
+  54%,
   100% {
     transform: translateX(100%);
     opacity: 0;
@@ -845,71 +883,63 @@ nav.open {
 }
 @keyframes scatter {
   0%,
-  31% {
-    transform: translateX(var(--start));
+  46% {
     opacity: 0;
+    transform: translate(var(--fan), 0) scale(0.25);
+    animation-timing-function: cubic-bezier(0.15, 0.65, 0.32, 1);
   }
-  37% {
-    opacity: 0.96;
-  }
-  43% {
-    opacity: 0.82;
-  }
-  48%,
-  100% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-}
-@keyframes enquiry {
-  0% {
-    opacity: 0.66;
-    transform: translateX(-0.2em);
-  }
-  5%,
-  95% {
+  55% {
     opacity: 1;
-    transform: none;
+    transform: translate(15.5vw, calc(var(--rise) * 0.91)) scale(1);
   }
-  14% {
-    text-shadow: 0 0 18px #dbeaff7a;
+  88% {
+    opacity: 1;
+    transform: translate(20vw, var(--rise)) scale(1);
+    animation-timing-function: ease-in;
   }
-  25% {
-    text-shadow: none;
-  }
+  96%,
   100% {
-    opacity: 0.3;
-    transform: translateX(0.2em);
+    opacity: 0;
+    transform: translate(29vw, calc(var(--rise) * 1.25)) scale(0.65);
   }
 }
-@keyframes resolve {
+@keyframes mobile-scatter {
   0%,
-  39% {
-    opacity: 0.73;
-    transform: translateX(-0.12em);
+  46% {
+    opacity: 0;
+    transform: translate(var(--fan), 0);
   }
-  45% {
+  54% {
     opacity: 1;
-    transform: none;
-    text-shadow: 0 0 10px #e1efff40;
   }
-  53%,
-  90% {
-    opacity: 1;
-    transform: none;
-  }
-  94%,
+  71%,
   100% {
-    opacity: 0.73;
+    opacity: 0;
+    transform: translate(53vw, var(--rise));
   }
 }
 @keyframes glow {
-  40%,
-  56% {
+  48%,
+  72% {
     filter: drop-shadow(0 0 3px #000);
   }
-  45% {
-    filter: drop-shadow(0 0 7px var(--hue)) brightness(1.2);
+  58% {
+    filter: drop-shadow(0 0 7px var(--hue)) brightness(1.25);
+  }
+}
+@keyframes close-sale {
+  0%,
+  48%,
+  100% {
+    color: #d2d4da;
+  }
+  61% {
+    color: #fff;
+    text-shadow: 0 0 14px #dddfff83;
+  }
+  75% {
+    color: #fff;
+    text-shadow: none;
   }
 }
 
