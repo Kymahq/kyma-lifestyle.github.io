@@ -98,7 +98,7 @@ export function guideList(articles) {
   return `<div class="reading">${articles.map((g) => `<a href="${g.url}"><h3>${g.title}</h3><p>${g.description}</p>${icon("arrow-up-right")}</a>`).join("")}</div>`;
 }
 export function home(guides, campaigns) {
-  return `${hero()}
+  return `${hero(icon)}
 <div class="wrap" id="demo" tabindex="-1">
 ${campaigns}
 <section id="practice" hidden aria-label="Interactive demo using fictional data">

@@ -27,7 +27,7 @@ Point your agent at [the editorial workflow](_source/editorial.md). Use a featur
 
 ## Demo checks
 
-The homepage prism is inline SVG in `_source/hero.js`, built from the outline in `assets/brand/kyma-mark-dark.svg`. Check the single incoming ray and the spectrum on desktop and mobile. Click or tap the prism or focus it and press Enter to replay. Scrolling works immediately. With reduced motion enabled the artwork is static.
+The homepage prism combines a glass render of the Kyma mark with CSS light effects. Its markup lives in `_source/hero.js`. Check the single white beam and spectrum at rest and during each pulse. Clicking the artwork should have no effect. Check pause and resume by keyboard or touch. With reduced motion enabled, the artwork and first outcome stay visible and static.
 
 Scroll to the campaign demo and check each of the four conversations. With reduced motion enabled, the selected transcript is available immediately.
 

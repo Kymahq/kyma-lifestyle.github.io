@@ -1,30 +1,30 @@
-// The SVG and its first play work without JavaScript.
 (() => {
   const hero = document.querySelector(".hero");
-  const optics = hero.querySelector(".optics");
-  const glass = optics.querySelector(".prism");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const control = hero.querySelector(".motion-control");
+  let paused = false;
+  let offscreen = false;
 
-  function resetAngle() {
-    glass.style.removeProperty("--angle");
-  }
-  function configure() {
-    resetAngle();
-    optics.disabled = motion.matches;
+  function update() {
+    control.hidden = motion.matches;
+    control.setAttribute(
+      "aria-label",
+      paused ? "Resume animation" : "Pause animation",
+    );
+    hero.classList.toggle("paused", paused || document.hidden || offscreen);
   }
 
-  motion.addEventListener("change", configure);
-  optics.addEventListener("click", () => {
-    for (const animation of hero.getAnimations({ subtree: true })) {
-      if (animation.animationName) animation.currentTime = 0;
-    }
+  new IntersectionObserver(([entry]) => {
+    offscreen = !entry.isIntersecting;
+    update();
+  }).observe(hero);
+
+  control.addEventListener("click", () => {
+    paused = !paused;
+    update();
   });
-  optics.addEventListener("pointermove", (event) => {
-    if (motion.matches || event.pointerType === "touch") return;
-    const bounds = optics.getBoundingClientRect();
-    const angle = ((event.clientY - bounds.top) / bounds.height - 0.5) * 4;
-    glass.style.setProperty("--angle", angle + "deg");
-  });
-  optics.addEventListener("pointerleave", resetAngle);
-  configure();
+  document.addEventListener("visibilitychange", update);
+  motion.addEventListener("change", update);
+  update();
+  hero.classList.add("ready");
 })();
