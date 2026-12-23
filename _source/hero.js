@@ -79,11 +79,6 @@ export function hero(icon) {
     </div>
     ${examples.map((item, i) => example(item, i, icon)).join("")}
   </div>
-  <div class="example-controls">
-    <button type="button" hidden aria-label="Previous example">${icon("chevron-left")}</button>
-    <span>Example 1 of ${examples.length}</span>
-    <button type="button" hidden aria-label="Next example">${icon("chevron-right")}</button>
-    <button class="motion-control" type="button" hidden aria-label="Pause animation">${icon("pause")}${icon("play")}</button>
-  </div>
+  <a class="hero-scroll" href="#demo">Watch Kyma work${icon("arrow-down")}</a>
 </section>`;
 }

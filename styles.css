@@ -509,7 +509,7 @@ nav.open {
 .emission i::before {
   height: 2px;
 }
-/* Static and paused views keep the full example available to read. */
+/* Static views show the full example. */
 .pulse-stage {
   width: 100%;
   display: grid;
@@ -606,39 +606,35 @@ nav.open {
   vertical-align: -0.2em;
   stroke-width: 1.6;
 }
-.example-controls {
-  display: flex;
-  align-items: center;
-  color: #adaeb2;
-  font-size: 0.88rem;
+.hero-scroll {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
 }
-/* Keep position announcements available to screen readers during manual navigation. */
-.example-controls > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.example-controls button {
-  height: 44px;
-  width: 44px;
-}
-.example-controls button:hover {
+.hero-scroll:hover,
+.hero-scroll:focus-visible {
   color: white;
 }
-.example-controls .icon {
-  display: block;
-  margin: auto;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll .icon {
+    animation: scroll-cue 2.6s ease-in-out infinite;
+  }
 }
-.motion-control .icon {
-  width: 15px;
-  height: 15px;
-}
-.hero:not(.paused) .motion-control .icon:last-child,
-.paused .motion-control .icon:first-child {
-  display: none;
+@keyframes scroll-cue {
+  0%,
+  36%,
+  100% {
+    transform: translateY(0);
+  }
+  16% {
+    transform: translateY(5px);
+  }
 }
 @media (min-width: 841px) {
   .conversion > strong {
@@ -823,12 +819,6 @@ nav.open {
   .emission i::before {
     transform: translateY(-50%) rotate(calc(var(--branch) * 9deg));
     transform-origin: right;
-  }
-  .hero.show-example .request,
-  .hero.show-example .gains li {
-    translate: none;
-    transform: none !important;
-    opacity: 1 !important;
   }
 }
 @media (max-width: 840px) and (prefers-reduced-motion: no-preference) {
