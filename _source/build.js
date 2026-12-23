@@ -127,8 +127,8 @@ const intro = (title, description, action = "", art = "") =>
   `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>${art}</div></div>`;
 page(
   "/",
-  "Make financial products easier to buy",
-  "Kyma helps banks, NBFCs and insurers build AI-guided applications on the web and WhatsApp, connect existing systems and measure completion.",
+  "The AI front office for BFSI",
+  "Kyma helps banks, NBFCs and insurers sell financial products. Its AI compares offers, completes applications with customer consent and collects signatures.",
   home(guides, read("_source/pages/campaigns.html")),
 );
 page(

@@ -21,12 +21,14 @@ Point your agent at [the editorial workflow](_source/editorial.md). Use a featur
 
 - Edit articles in `_source/guides`, financial journeys in `_source/solutions` and capabilities in `_source/products`. A filename becomes its directory URL.
 - Shared navigation, homepage, product links and footer live in `_source/layout.js`. Other page bodies are in `_source/pages`. Templates and metadata are in `_source/build.js`.
-- Edit `styles.css`, `script.js` and `demo.js` directly. The build doesn't rewrite these files.
+- Edit `styles.css`, `script.js`, `hero.js` and `demo.js` directly. The build doesn't rewrite these files.
 - Add icons using the layout helper, or register runtime-only icon names in the build. Lucide and font licences are under `assets`.
 - Removing or moving a source also requires removing the previously generated page and updating links. Retain important old URLs.
 
 ## Demo checks
 
-On the homepage, switch the three hero examples. Scroll to the campaign demo and check each of the four conversations. With reduced motion enabled, the selected transcript is available immediately.
+Compare [A, one loan in focus](http://localhost:3000/?hero=a) and [B, all products](http://localhost:3000/?hero=b). B is the default. The query parameter only selects a view for review. There is no random assignment or experiment tracking. The markup is in `_source/hero.js`. Check the first frame, replay and immediate scrolling on desktop and mobile. With reduced motion enabled, the scene is static and Replay is hidden.
+
+Scroll to the campaign demo and check each of the four conversations. With reduced motion enabled, the selected transcript is available immediately.
 
 Follow the application links from product or solution pages (for example `/?journey=loan#demo`). Use Personal loan, Credit card and Insurance. Switch channel after the first answer and verify the second question persists. Edit an answer, decline consent and confirm the funnel remains at 52 submissions. Resume, submit and check it reaches 53. Configure WhatsApp and upfront guidance and confirm the restarted flow explains the second field. Figures are synthetic. The separate agent permission example is a roadmap concept.
