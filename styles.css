@@ -257,6 +257,10 @@ nav.open {
 .hero {
   --size: clamp(274px, min(34vw, 48svh), 620px);
   --cycle: 7s;
+  --spread: clamp(41px, 3.8vw, 84px);
+  --amber: #ff9c36;
+  --mint: #64f9ce;
+  --violet: #9569ff;
   position: relative;
   min-height: min(96svh, 1180px);
   padding: clamp(130px, 16svh, 200px) 0 clamp(24px, 4svh, 68px);
@@ -304,7 +308,6 @@ nav.open {
   mix-blend-mode: screen;
 }
 .incident,
-.emission,
 .core {
   position: absolute;
   height: 1.5px;
@@ -331,7 +334,6 @@ nav.open {
   left: 11.5%;
   top: 48.5%;
   width: 62%;
-  --tail: calc(var(--size) * 0.27);
 }
 .core::before,
 .core::after {
@@ -339,7 +341,6 @@ nav.open {
   position: absolute;
 }
 .core::before {
-  inset: calc(var(--size) * -0.057) 0;
   background:
     conic-gradient(
       from 90deg at 0% 50%,
@@ -361,6 +362,11 @@ nav.open {
       #e9f6ff80
     );
   mask-image: linear-gradient(to right, black 40%, #0007 89%, transparent);
+}
+.core::before,
+.core i {
+  position: absolute;
+  inset: calc(var(--size) * -0.057) 0;
   clip-path: polygon(0 48%, 100% 6%, 100% 94%, 0 52%);
 }
 .core::after {
@@ -374,50 +380,49 @@ nav.open {
     ),
     radial-gradient(ellipse 16% 60% at 17% 50%, #d8e7ff96, transparent 72%);
 }
+/* The exit is 5% of the mark above and below the axis. Moving the
+   virtual origin forward keeps the wider fan joined to the glass. */
 .spectrum {
+  --origin: calc(var(--size) * 0.029);
+  --exit: calc(var(--size) * 0.184);
   position: absolute;
-  left: 52%;
-  top: 48.5%;
+  left: calc(52% + var(--origin));
+  top: calc(48.5% - 17vw);
   width: 52vw;
-  height: 0;
-  mix-blend-mode: screen;
-}
-/* One optical origin keeps the colours touching as the fan opens. */
-.dispersion {
-  position: absolute;
   height: 34vw;
-  top: -17vw;
-  --exit: calc(var(--size) * 0.31);
-  left: calc(var(--size) * -0.097);
-  width: calc(100% + var(--size) * 0.097);
-  background: conic-gradient(
-    from 90deg at 0 50%,
-    #64f9ce,
-    #39d4fc 1.65deg,
-    #3697fc 3.4deg,
-    #5867ff 5.4deg,
-    #8d62f4 7.65deg,
-    #bf78e8 9deg,
-    #9a53f164 9.38deg,
-    transparent 10.4deg,
-    transparent 349.6deg,
-    #ff30237a 350.5deg,
-    #ff452d 350.76deg,
-    #ff6822 352deg,
-    #ff9c36 353.1deg,
-    #ffcc44 354.55deg,
-    #ffe78f 355.25deg,
-    #a4ee7c 357deg,
-    #64f9ce
-  );
+  mix-blend-mode: screen;
   mask-image: linear-gradient(
     to right,
-    transparent calc(var(--exit) * 0.28),
-    #0004 calc(var(--exit) * 0.85),
-    #000 var(--exit),
-    #000f calc(var(--exit) + 4vw),
-    #0004 calc(var(--exit) + 15vw),
-    #0002
+    transparent calc(var(--exit) * 0.35),
+    #0003 calc(var(--exit) * 0.72),
+    black var(--exit),
+    #000f calc(var(--exit) + 5vw),
+    #0007 calc(var(--exit) + 16vw),
+    #0003
+  );
+}
+.dispersion {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 90deg at 0 50%,
+    var(--mint),
+    #39d4fc 3deg,
+    #3697fc 6deg,
+    #5867ff 9deg,
+    var(--violet) 12deg,
+    #bf78e8 14.7deg,
+    #9a53f164 15.3deg,
+    transparent 16.4deg,
+    transparent 343.6deg,
+    #ff30237a 344.7deg,
+    #ff452d 345deg,
+    #ff6822 346.8deg,
+    var(--amber) 348.6deg,
+    #ffcc44 351deg,
+    #ffe78f 352deg,
+    #a4ee7c 355deg,
+    var(--mint)
   );
 }
 .dispersion::before,
@@ -433,85 +438,81 @@ nav.open {
 }
 .dispersion::after {
   background: radial-gradient(
-    ellipse calc(var(--size) * 0.05) calc(var(--size) * 0.09) at var(--exit) 50%,
-    #fff9,
-    #edfbff42 46%,
+    ellipse calc(var(--size) * 0.055) calc(var(--size) * 0.09) at var(--exit)
+      50%,
+    #fff8,
+    #edfbff33 46%,
     transparent 80%
   );
   transform: skewX(-19deg);
 }
-.emission {
-  top: 0;
-  left: 0;
-  width: 100%;
-  --tail: min(8vw, 145px);
-  --tone: #b1fff8;
-}
-.emission.warm {
-  --tone: #ffd28f;
-}
-.emission.cool {
-  --tone: #ceaeff;
-}
-.incident i,
-.core i,
-.emission i {
+/* A soft moving opening in a neutral shade reveals the original spectrum.
+   Only the shade moves. The wavelengths and the exit point stay fixed. */
+.wavefront {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  left: -100%;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--exit) * 0.85),
+    black calc(var(--exit) + 6vw)
+  );
+}
+.wavefront::before {
+  content: "";
+  position: absolute;
+  /* Keep both ends of the shade outside the visible fan, including at reset. */
+  inset: 0 -12vw 0 -72vw;
+  background: radial-gradient(
+    ellipse 72vw 39vw at 0 50%,
+    #000a 78%,
+    #0009 83%,
+    #0005 91%,
+    #0001 97%,
+    transparent 100%,
+    #0005 104%,
+    #000a 111%
+  );
+}
+.incident i {
+  position: absolute;
+  inset: 0;
   opacity: 0;
 }
-.optics i::before,
-.optics i::after {
+.incident i::before,
+.incident i::after {
   content: "";
   position: absolute;
   right: 0;
   top: 50%;
-  width: var(--tail, min(12vw, 190px));
+  width: min(12vw, 190px);
   height: 2px;
   transform: translateY(-50%);
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--tone, #f4f7ff) 86%,
-    white
-  );
+  background: linear-gradient(to right, transparent, #f4f7ff 86%, white);
   border-radius: 100%;
-  filter: drop-shadow(0 0 4px var(--tone, #ccdfff));
+  filter: drop-shadow(0 0 4px #ccdfff);
 }
-.optics i::after {
+.incident i::after {
   width: clamp(40px, 6vw, 110px);
   height: clamp(16px, 2vw, 40px);
   transform: translate(50%, -50%);
   background:
-    radial-gradient(
-      ellipse,
-      white 2%,
-      var(--tone, #dbe6ff) 5%,
-      transparent 25%
-    ),
+    radial-gradient(ellipse, white 2%, #dbe6ff 5%, transparent 25%),
     radial-gradient(ellipse, #eaf0ff66, transparent 66%);
   filter: none;
 }
-.emission i::before {
-  height: 1px;
-  opacity: 0.8;
-}
-.emission i::after {
-  background: radial-gradient(ellipse, var(--tone), transparent 60%);
-  opacity: 0.44;
-  height: 8px;
-}
-.core i::after {
-  width: calc(var(--size) * 0.33);
-  height: calc(var(--size) * 0.18);
-  background: radial-gradient(
-    ellipse,
-    white 1%,
-    #effbffa6 5%,
-    #c8e7ff52 19%,
-    transparent 69%
+.core i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    to right,
+    transparent 10%,
+    #f3f8ff52 42%,
+    #f5faff99 61%,
+    transparent 88%
   );
 }
 /* Static views show the full example. */
@@ -561,7 +562,7 @@ nav.open {
   justify-self: end;
   width: 28.5vw;
   display: grid;
-  grid-auto-rows: clamp(48px, 3.8vw, 84px);
+  grid-auto-rows: var(--spread);
   transform: translateY(calc(var(--size) * -0.015));
   font-size: clamp(0.94rem, 1.44vw, 1.82rem);
   line-height: 1.25;
@@ -577,13 +578,13 @@ nav.open {
   padding-right: 1.5vw;
 }
 .gains li:first-child {
-  --hue: #ffd39d;
+  --hue: color-mix(in srgb, var(--amber), white 54%);
 }
 .gains li:nth-child(2) {
-  --hue: #a9f3ff;
+  --hue: color-mix(in srgb, var(--mint), white 54%);
 }
 .gains li:last-child {
-  --hue: #d8bcff;
+  --hue: color-mix(in srgb, var(--violet), white 54%);
 }
 .gains .icon {
   color: var(--hue);
@@ -725,14 +726,14 @@ nav.open {
     width: 1.18em;
     height: 1.18em;
   }
-  .dispersion {
+  .spectrum {
     mask-image: linear-gradient(
       to right,
-      transparent calc(var(--exit) * 0.28),
-      #0004 calc(var(--exit) * 0.85),
-      #000 var(--exit),
-      #000c 60%,
-      #0007
+      transparent,
+      #0004 calc(var(--exit) * 0.7),
+      black var(--exit),
+      #000d 64%,
+      #0009
     );
   }
   .conversion {
@@ -782,55 +783,46 @@ nav.open {
     gap: 7px;
   }
 }
-/* The light and its caption share a path. The origin for the white pulse is
-   the entry facet. All three coloured pulses start at the centre of the fan. */
+/* Keep the outer labels inside the fan as their minimum row height kicks in. */
+@media (min-width: 841px) and (max-width: 1080px) {
+  .core,
+  .spectrum {
+    transform: scaleY(1.2);
+  }
+}
+/* Captions share the timing and horizontal position of the light. */
 @media (prefers-reduced-motion: no-preference) {
   .hero {
     --entry: calc(50vw - var(--size) * 0.385);
-    --fan: calc(var(--size) * 0.235);
-    --spread: clamp(48px, 3.8vw, 84px);
-  }
-  .optics i {
-    will-change: transform, opacity;
-  }
-  .incident i,
-  .emission i {
-    transform-origin: right center;
+    --fan: calc(var(--size) * 0.213);
   }
   .incident i {
+    transform-origin: right center;
     --arrival-opacity: 1;
     --arrival-size: 1;
-    left: 0;
     animation: arrive var(--cycle) linear infinite;
   }
-  .core i {
+  .core i::before {
     animation: refract var(--cycle) linear infinite;
   }
 
-  .emission.warm,
+  .wavefront::before {
+    animation: illuminate var(--cycle) linear infinite;
+  }
   .gains li:first-child {
     --branch: -1;
-    --delay: 0s;
   }
-  .emission:not(.warm, .cool),
   .gains li:nth-child(2) {
     --branch: 0;
-    --delay: 0.12s;
   }
-  .emission.cool,
   .gains li:last-child {
     --branch: 1;
-    --delay: 0.24s;
-  }
-  .emission i {
-    --rise: calc(var(--branch) * var(--spread));
-    animation: scatter var(--cycle) linear var(--delay) infinite both;
   }
   .conversion > strong {
     animation: close-sale var(--cycle) ease infinite;
   }
-  .hero:not(.ready) *,
-  .hero.paused * {
+  .hero:is(:not(.ready), .paused) *,
+  .hero:is(:not(.ready), .paused) *::before {
     animation-play-state: paused !important;
   }
 }
@@ -854,35 +846,19 @@ nav.open {
   .hero.ready .gains li {
     --rise: calc(var(--branch) * var(--spread));
     /* Offset the static reading layout to the same origin as the light,
-       leaving room for a glint before each icon. */
+       keeping the icons just ahead of the brightest part. */
     translate: calc(var(--size) * 0.02 - 21.5vw + 1.85vw) calc(-1 * var(--rise));
     transform-origin: -1.85vw 50%;
-    animation: scatter var(--cycle) linear var(--delay) infinite both;
-  }
-  .emission i::before {
-    transform: translateY(-50%) rotate(calc(var(--branch) * 11deg));
-    transform-origin: right;
+    animation: scatter var(--cycle) linear infinite;
   }
 }
 @media (max-width: 840px) and (prefers-reduced-motion: no-preference) {
-  /* The text stays in its reading order above and below the prism. */
-  .emission.warm,
-  .emission.cool,
-  .emission i::after {
-    display: none;
-  }
-  .emission i {
-    animation: mobile-scatter var(--cycle) linear infinite;
-  }
-  .emission i::before {
-    width: 21vw;
-    height: 15vw;
-    transform: translate(50%, -50%);
-    background: radial-gradient(ellipse, #f4fbff66, transparent 65%);
-    filter: none;
+  .wavefront::before {
+    opacity: 0.76;
+    animation-name: mobile-illuminate;
   }
   .gains .icon {
-    animation: glow var(--cycle) ease var(--delay) infinite;
+    animation: glow var(--cycle) ease infinite;
   }
 }
 
@@ -922,25 +898,26 @@ nav.open {
 @keyframes refract {
   0%,
   36% {
-    transform: translateX(0);
+    transform: translateX(-90%);
     opacity: 0;
   }
   40% {
+    transform: translateX(-61%);
     opacity: 1;
   }
-  48% {
-    transform: translateX(100%);
+  47% {
+    transform: translateX(39%);
     opacity: 1;
   }
-  54%,
+  51%,
   100% {
-    transform: translateX(100%);
+    transform: translateX(90%);
     opacity: 0;
   }
 }
 @keyframes scatter {
   0%,
-  46% {
+  47% {
     opacity: 0;
     transform: translate(var(--fan), 0) scale(0.25);
     animation-timing-function: cubic-bezier(0.25, 0.54, 0.49, 0.94);
@@ -960,19 +937,38 @@ nav.open {
     transform: translate(29vw, calc(var(--rise) * 1.25)) scale(0.65);
   }
 }
-@keyframes mobile-scatter {
+/* The leading edge follows the labels, then travels beyond the page. */
+@keyframes illuminate {
   0%,
-  46% {
-    opacity: 0;
-    transform: translate(var(--fan), 0);
+  42% {
+    transform: translateX(-11vw);
   }
-  54% {
-    opacity: 1;
+  47% {
+    transform: translateX(var(--exit));
+    animation-timing-function: cubic-bezier(0.25, 0.54, 0.49, 0.94);
   }
-  71%,
+  55% {
+    transform: translateX(calc(15.5vw - var(--origin)));
+  }
+  88% {
+    transform: translateX(calc(20vw - var(--origin)));
+    animation-timing-function: cubic-bezier(0.38, 0.03, 0.8, 0.6);
+  }
   100% {
-    opacity: 0;
-    transform: translate(53vw, 0);
+    transform: translateX(68vw);
+  }
+}
+@keyframes mobile-illuminate {
+  0%,
+  41% {
+    transform: translateX(-11vw);
+  }
+  47% {
+    transform: translateX(var(--exit));
+  }
+  78%,
+  100% {
+    transform: translateX(68vw);
   }
 }
 /* Changing text shadows during the pulse triggers layout on every frame.
@@ -1019,12 +1015,14 @@ nav.open {
   font-weight: 550;
   margin-bottom: 2px;
 }
-.trust img {
+.security-badge {
+  flex: none;
+  color: white;
   width: clamp(88px, 8.5vw, 130px);
   opacity: 0.88;
   transition: opacity 0.25s;
 }
-.trust:hover img {
+.trust:hover .security-badge {
   opacity: 1;
 }
 @media (max-width: 760px) {
@@ -1035,7 +1033,7 @@ nav.open {
   .trust > div {
     width: min(100%, 320px);
   }
-  .trust img {
+  .security-badge {
     width: clamp(70px, 21vw, 86px);
   }
 }

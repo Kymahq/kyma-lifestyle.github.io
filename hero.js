@@ -22,7 +22,7 @@
     const [pulse] = beam.getAnimations();
     if (!pulse) return;
     for (const element of hero.querySelectorAll(
-      ".emission i, .pulse-example:not([hidden])",
+      ".wavefront, .pulse-example:not([hidden])",
     )) {
       for (const animation of element.getAnimations({ subtree: true })) {
         if (pulse.startTime === null) animation.currentTime = pulse.currentTime;

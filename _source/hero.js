@@ -68,10 +68,7 @@ export function hero(icon) {
       <div class="prism">
         <div class="incident"><i></i></div>
         <div class="spectrum">
-          <div class="dispersion"></div>
-          <div class="emission warm"><i></i></div>
-          <div class="emission"><i></i></div>
-          <div class="emission cool"><i></i></div>
+          <div class="dispersion"><div class="wavefront"></div></div>
         </div>
         <img class="glass" src="/assets/brand/tetrapod.webp" width="860" height="860" alt="" fetchpriority="high">
         <div class="core"><i></i></div>
