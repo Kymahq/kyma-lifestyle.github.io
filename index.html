@@ -102,7 +102,26 @@
     </p>
   </div>
   </div>
-  <a class="hero-scroll" href="#demo">Watch Kyma work<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-down"/></svg></a>
+  <a class="hero-scroll" href="#demo">
+    See how Kyma sells
+    <svg aria-hidden="true" width="152" height="30" viewBox="0 0 152 30">
+      <defs>
+        <linearGradient id="scroll-light">
+          <stop stop-color="#ffac72" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#ffca98"/>
+          <stop offset=".5" stop-color="#fff"/>
+          <stop offset=".58" stop-color="#99f4ff"/>
+          <stop offset=".69" stop-color="#bf9cff"/>
+          <stop offset="1" stop-color="#bf9cff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#scroll-light)">
+        <path class="light-halo" d="M0 3 60 2 76 10 92 2 152 3 92 6 76 16 60 6Z"/>
+        <path d="M0 3 60 2 76 10 92 2 152 3 92 4 76 13 60 4Z"/>
+        <path class="light-echo" d="M57 3 76 12 95 3 76 15Z"/>
+      </g>
+    </svg>
+  </a>
 </section>
 <div class="wrap" id="demo" tabindex="-1">
 <section class="campaigns" id="campaigns">
@@ -195,7 +214,16 @@
 </div></div>
 <noscript>Turn on JavaScript to try the simulated application.</noscript></div>
 <p class="caption">This demo uses fictional data. No application is submitted.</p></section></div>
-<a class="trust" href="/security/"><b><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield-check"/></svg>ISO 27001 certified</b><b><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#badge-check"/></svg>SOC 2</b></a>
+<a class="trust" href="/security/" aria-label="Security at Kyma, SOC 2 Type II and ISO/IEC 27001:2022">
+  <div>
+    <img src="/assets/brand/soc-2.svg" width="112" height="112" alt="">
+    <span><strong>SOC 2 Type II</strong>Independently audited</span>
+  </div>
+  <div>
+    <img src="/assets/brand/iso-27001.svg" width="112" height="112" alt="">
+    <span><strong>ISO/IEC 27001</strong>Certified to the 2022 standard</span>
+  </div>
+</a>
 <section class="band wrap" id="products">
 <h2>Kyma products</h2>
 <div class="features">

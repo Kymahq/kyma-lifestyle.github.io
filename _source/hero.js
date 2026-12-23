@@ -79,6 +79,25 @@ export function hero(icon) {
     </div>
     ${examples.map((item, i) => example(item, i, icon)).join("")}
   </div>
-  <a class="hero-scroll" href="#demo">Watch Kyma work${icon("arrow-down")}</a>
+  <a class="hero-scroll" href="#demo">
+    See how Kyma sells
+    <svg aria-hidden="true" width="152" height="30" viewBox="0 0 152 30">
+      <defs>
+        <linearGradient id="scroll-light">
+          <stop stop-color="#ffac72" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#ffca98"/>
+          <stop offset=".5" stop-color="#fff"/>
+          <stop offset=".58" stop-color="#99f4ff"/>
+          <stop offset=".69" stop-color="#bf9cff"/>
+          <stop offset="1" stop-color="#bf9cff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#scroll-light)">
+        <path class="light-halo" d="M0 3 60 2 76 10 92 2 152 3 92 6 76 16 60 6Z"/>
+        <path d="M0 3 60 2 76 10 92 2 152 3 92 4 76 13 60 4Z"/>
+        <path class="light-echo" d="M57 3 76 12 95 3 76 15Z"/>
+      </g>
+    </svg>
+  </a>
 </section>`;
 }

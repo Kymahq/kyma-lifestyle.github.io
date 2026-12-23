@@ -4,10 +4,6 @@
   <path d="M5 18v2" />
   <path d="M19 18v2" />
 </symbol>
-<symbol id="arrow-down" viewBox="0 0 24 24">
-  <path d="M12 5v14" />
-  <path d="m19 12-7 7-7-7" />
-</symbol>
 <symbol id="arrow-left-right" viewBox="0 0 24 24">
   <path d="M8 3 4 7l4 4" />
   <path d="M4 7h16" />
@@ -21,10 +17,6 @@
 <symbol id="arrow-up-right" viewBox="0 0 24 24">
   <path d="M7 7h10v10" />
   <path d="M7 17 17 7" />
-</symbol>
-<symbol id="badge-check" viewBox="0 0 24 24">
-  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-  <path d="m9 12 2 2 4-4" />
 </symbol>
 <symbol id="book-open" viewBox="0 0 24 24">
   <path d="M12 7v14" />

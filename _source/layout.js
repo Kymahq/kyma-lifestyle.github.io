@@ -92,7 +92,16 @@ ${Object.entries(groups)
 export const demoLink = (label = "Try the demo", scenario = "") =>
   `<a class="button primary demo-link" href="/${scenario ? "?journey=" + scenario.replaceAll("&", "&amp;") : ""}#demo">${icon("play")}${label}</a>`;
 export function trust() {
-  return `<a class="trust" href="/security/"><b>${icon("shield-check")}ISO 27001 certified</b><b>${icon("badge-check")}SOC 2</b></a>`;
+  return `<a class="trust" href="/security/" aria-label="Security at Kyma, SOC 2 Type II and ISO/IEC 27001:2022">
+  <div>
+    <img src="/assets/brand/soc-2.svg" width="112" height="112" alt="">
+    <span><strong>SOC 2 Type II</strong>Independently audited</span>
+  </div>
+  <div>
+    <img src="/assets/brand/iso-27001.svg" width="112" height="112" alt="">
+    <span><strong>ISO/IEC 27001</strong>Certified to the 2022 standard</span>
+  </div>
+</a>`;
 }
 export function guideList(articles) {
   return `<div class="reading">${articles.map((g) => `<a href="${g.url}"><h3>${g.title}</h3><p>${g.description}</p>${icon("arrow-up-right")}</a>`).join("")}</div>`;

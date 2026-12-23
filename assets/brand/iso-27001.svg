@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="#f1f1f4" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>ISO 27001 Certified</title>
+  <defs>
+    <path id="upper" d="M37.7 167.5a95 95 0 1 1 164.6 0"/>
+    <path id="lower" d="M34 169a99 99 0 0 0 172 0"/>
+  </defs>
+  <g fill="none" stroke="#f1f1f4" stroke-width="3.8">
+    <circle cx="120" cy="120" r="116"/>
+    <circle cx="120" cy="120" r="77"/>
+    <g stroke-width="1.7">
+      <circle cx="120" cy="117" r="49"/>
+      <ellipse cx="120" cy="117" rx="30" ry="49"/>
+      <ellipse cx="120" cy="117" rx="14" ry="49"/>
+      <ellipse cx="120" cy="117" rx="49" ry="31"/>
+    </g>
+  </g>
+  <path fill="#151517" d="M63 98h114v39H63z"/>
+  <text font-size="19"><textPath href="#upper" startOffset="50%" textLength="357" lengthAdjust="spacingAndGlyphs">Information Security Management System</textPath></text>
+  <text font-size="20"><textPath href="#lower" startOffset="50%">Certified</textPath></text>
+  <text x="120" y="137" font-family="Georgia, serif" font-size="56" font-weight="bold" stroke="#f1f1f4" stroke-width="2.5" textLength="112" lengthAdjust="spacingAndGlyphs">ISO</text>
+  <text x="120" y="188" font-size="20" font-weight="bold">27001</text>
+</svg>

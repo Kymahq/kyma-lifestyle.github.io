@@ -106,7 +106,7 @@ nav,
 .links,
 .legal,
 .trust,
-.trust b,
+.trust > div,
 .job,
 .feature h3,
 .tools a,
@@ -294,8 +294,8 @@ nav.open {
 .prism::before {
   content: "";
   position: absolute;
-  inset: -18% -30%;
-  background: radial-gradient(ellipse, #889dbc24, transparent 64%);
+  inset: -10%;
+  background: radial-gradient(ellipse, #545e791a, transparent 62%);
 }
 .glass {
   position: absolute;
@@ -307,8 +307,7 @@ nav.open {
 .emission,
 .core {
   position: absolute;
-  color: white;
-  height: 2px;
+  height: 1.5px;
 }
 .incident {
   right: 88.5%;
@@ -316,16 +315,64 @@ nav.open {
   width: calc((50vw - var(--size) * 0.385) * 1.04);
   transform-origin: right;
   transform: rotate(-5deg);
-  background: linear-gradient(to right, #cfdafb85, white);
+  background: linear-gradient(to right, #cbd5e8bc, #fff);
   box-shadow:
-    0 0 5px #cbdcff99,
-    0 0 22px #bccfff63;
+    0 0 4px #b2c9fa88,
+    0 0 14px #c4d5ff44;
 }
 .incident::before {
   content: "";
   position: absolute;
-  inset: calc(var(--size) * -0.09) -9% calc(var(--size) * -0.09) -15%;
-  background: radial-gradient(ellipse at 65% 50%, #d2deff42, transparent 56%);
+  inset: calc(var(--size) * -0.043) -10%;
+  background: radial-gradient(ellipse at 80% 50%, #c0d8ff3b, transparent 65%);
+}
+/* The white shaft opens into a narrow wedge between the two glass faces. */
+.core {
+  left: 11.5%;
+  top: 48.5%;
+  width: 62%;
+  --tail: calc(var(--size) * 0.27);
+}
+.core::before,
+.core::after {
+  content: "";
+  position: absolute;
+}
+.core::before {
+  inset: calc(var(--size) * -0.057) 0;
+  background:
+    conic-gradient(
+      from 90deg at 0% 50%,
+      #c1d4ff24,
+      #95d6ff12 3.2deg,
+      #c49cff77 4.55deg,
+      transparent 4.7deg,
+      transparent 355.15deg,
+      #ffb57d99 355.5deg,
+      #ffdc9615 356.4deg,
+      #c1d4ff24
+    ),
+    linear-gradient(
+      90deg,
+      #fff 0%,
+      #ecf3ff9c 8%,
+      #ceddf730 42%,
+      #bfe7ff2b 80%,
+      #e9f6ff80
+    );
+  mask-image: linear-gradient(to right, black 40%, #0007 89%, transparent);
+  clip-path: polygon(0 48%, 100% 6%, 100% 94%, 0 52%);
+}
+.core::after {
+  inset: calc(var(--size) * -0.062) -8% calc(var(--size) * -0.062) -22%;
+  background:
+    radial-gradient(
+      ellipse 8% 25% at 17% 50%,
+      white 6%,
+      #e8eeffbb 16%,
+      transparent 68%
+    ),
+    radial-gradient(ellipse 16% 60% at 17% 50%, #d8e7ff96, transparent 72%);
 }
 .spectrum {
   position: absolute;
@@ -335,37 +382,42 @@ nav.open {
   height: 0;
   mix-blend-mode: screen;
 }
+/* One optical origin keeps the colours touching as the fan opens. */
 .dispersion {
   position: absolute;
-  width: 100%;
-  height: 56vw;
-  top: -28vw;
-  /* All wavelengths share one optical origin. */
+  height: 34vw;
+  top: -17vw;
+  --exit: calc(var(--size) * 0.31);
+  left: calc(var(--size) * -0.097);
+  width: calc(100% + var(--size) * 0.097);
   background: conic-gradient(
     from 90deg at 0 50%,
-    #e0fff7bb 0deg,
-    #60ebff91 2deg,
-    #39beffb3 3.5deg,
-    #5b74ffa8 6deg,
-    #865afba3 8.25deg,
-    #eb88fa68 10deg,
-    #d681fb23 12deg,
-    transparent 14.5deg,
-    transparent 347deg,
-    #ff634622 349.6deg,
-    #ff674481 351.6deg,
-    #ff805fb8 353deg,
-    #ffb06ac2 354.8deg,
-    #ffdd9bb3 356.8deg,
-    #bbffd998 359deg,
-    #e0fff7bb 360deg
+    #64f9ce,
+    #39d4fc 1.65deg,
+    #3697fc 3.4deg,
+    #5867ff 5.4deg,
+    #8d62f4 7.65deg,
+    #bf78e8 9deg,
+    #9a53f164 9.38deg,
+    transparent 10.4deg,
+    transparent 349.6deg,
+    #ff30237a 350.5deg,
+    #ff452d 350.76deg,
+    #ff6822 352deg,
+    #ff9c36 353.1deg,
+    #ffcc44 354.55deg,
+    #ffe78f 355.25deg,
+    #a4ee7c 357deg,
+    #64f9ce
   );
   mask-image: linear-gradient(
     to right,
-    transparent 0%,
-    #000 18%,
-    #000 43%,
-    #0009 100%
+    transparent calc(var(--exit) * 0.28),
+    #0004 calc(var(--exit) * 0.85),
+    #000 var(--exit),
+    #000f calc(var(--exit) + 4vw),
+    #0004 calc(var(--exit) + 15vw),
+    #0002
   );
 }
 .dispersion::before,
@@ -373,84 +425,33 @@ nav.open {
   content: "";
   position: absolute;
   inset: 0;
-  background: inherit;
 }
 .dispersion::before {
-  filter: blur(calc(var(--size) * 0.085));
-  opacity: 0.72;
+  background: inherit;
+  filter: blur(calc(var(--size) * 0.04));
+  opacity: 0.24;
 }
 .dispersion::after {
-  background: conic-gradient(
-    from 90deg at 0 50%,
-    #fff6,
-    transparent 0.3deg,
-    #fff6 1.18deg,
-    transparent 1.36deg,
-    #fff3 1.68deg,
-    transparent 2.06deg,
-    #fff4 4deg,
-    transparent 4.4deg,
-    #fff8 6.28deg,
-    transparent 6.58deg,
-    #ffbbff83 8deg,
-    transparent 9.2deg,
-    transparent 351deg,
-    #ffe6a986 352.7deg,
-    transparent 353.1deg,
-    #fff8 353.5deg,
-    transparent 354.1deg,
-    #fff6 356deg,
-    transparent 357deg,
-    #fff9 358.4deg,
-    transparent 359.1deg,
-    #fff6 360deg
+  background: radial-gradient(
+    ellipse calc(var(--size) * 0.05) calc(var(--size) * 0.09) at var(--exit) 50%,
+    #fff9,
+    #edfbff42 46%,
+    transparent 80%
   );
-  mask-image: conic-gradient(
-    from 90deg at 0 50%,
-    #000 0deg,
-    transparent 11deg,
-    transparent 350deg,
-    #000 360deg
-  );
-  mix-blend-mode: overlay;
-  opacity: 0.65;
+  transform: skewX(-19deg);
 }
 .emission {
   top: 0;
   left: 0;
   width: 100%;
-  transform-origin: left;
-  --tail: min(15vw, 190px);
-  --tone: #9cfbff;
+  --tail: min(8vw, 145px);
+  --tone: #b1fff8;
 }
 .emission.warm {
-  --tone: #ffc388;
+  --tone: #ffd28f;
 }
 .emission.cool {
-  --tone: #d1a0ff;
-}
-.core {
-  left: 11.5%;
-  top: 48.5%;
-  width: 62%;
-  --tail: calc(var(--size) * 0.36);
-  background: linear-gradient(to right, #ffffffbf, transparent);
-}
-.core::before,
-.core::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--size) * -0.104) -6% calc(var(--size) * -0.104) -9%;
-  background:
-    radial-gradient(ellipse, #e2ebff70, transparent 67%),
-    radial-gradient(ellipse 31% 37% at 86% 50%, #fff7e592, transparent);
-  mix-blend-mode: screen;
-}
-.core::after {
-  left: -25%;
-  right: auto;
-  width: 50%;
-  background: radial-gradient(ellipse, #fff, #dbeaff96 9%, transparent 66%);
+  --tone: #ceaeff;
 }
 .incident i,
 .core i,
@@ -464,50 +465,54 @@ nav.open {
 .optics i::before,
 .optics i::after {
   content: "";
-  display: block;
   position: absolute;
   right: 0;
   top: 50%;
-  width: var(--tail, min(15vw, 210px));
-  height: 3px;
+  width: var(--tail, min(12vw, 190px));
+  height: 2px;
   transform: translateY(-50%);
   background: linear-gradient(
     to right,
     transparent,
-    var(--tone, #dbe6ff) 83%,
+    var(--tone, #f4f7ff) 86%,
     white
   );
   border-radius: 100%;
-  filter: drop-shadow(0 0 7px var(--tone, #dbe6ff));
+  filter: drop-shadow(0 0 4px var(--tone, #ccdfff));
 }
 .optics i::after {
-  width: clamp(46px, 7vw, 148px);
-  height: clamp(34px, 4.4vw, 95px);
+  width: clamp(40px, 6vw, 110px);
+  height: clamp(16px, 2vw, 40px);
   transform: translate(50%, -50%);
   background:
     radial-gradient(
       ellipse,
-      white 3%,
-      var(--tone, #dbe6ff) 6%,
-      transparent 32%
+      white 2%,
+      var(--tone, #dbe6ff) 5%,
+      transparent 25%
     ),
-    radial-gradient(ellipse, #eaf0ff80, transparent 68%);
+    radial-gradient(ellipse, #eaf0ff66, transparent 66%);
   filter: none;
 }
+.emission i::before {
+  height: 1px;
+  opacity: 0.8;
+}
+.emission i::after {
+  background: radial-gradient(ellipse, var(--tone), transparent 60%);
+  opacity: 0.44;
+  height: 8px;
+}
 .core i::after {
-  width: calc(var(--size) * 0.52);
-  height: calc(var(--size) * 0.47);
+  width: calc(var(--size) * 0.33);
+  height: calc(var(--size) * 0.18);
   background: radial-gradient(
     ellipse,
     white 1%,
-    #effbffe3 5%,
-    #c8e7ff66 19%,
-    #ddeeff29 38%,
+    #effbffa6 5%,
+    #c8e7ff52 19%,
     transparent 69%
   );
-}
-.emission i::before {
-  height: 2px;
 }
 /* Static views show the full example. */
 .pulse-stage {
@@ -609,48 +614,73 @@ nav.open {
 .hero-scroll {
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: 4px;
-  min-height: 44px;
-  color: var(--muted);
-  font-size: 0.9rem;
+  gap: 7px;
+  margin-top: clamp(6px, 3.6svh, 56px);
+  color: var(--silver);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
   font-weight: 500;
   transition: color 0.2s;
+}
+.hero-scroll svg {
+  overflow: visible;
+  transition: transform 0.4s var(--ease);
 }
 .hero-scroll:hover,
 .hero-scroll:focus-visible {
   color: white;
 }
+.hero-scroll:is(:hover, :focus-visible) svg {
+  transform: translateY(3px) scale(1.12);
+}
+.light-halo {
+  filter: blur(5px);
+  opacity: 0.7;
+}
+.light-echo {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-scroll .icon {
-    animation: scroll-cue 2.6s ease-in-out infinite;
+  .hero-scroll svg {
+    animation: beckon calc(var(--cycle) / 2) ease-in-out infinite;
+  }
+  .light-echo {
+    animation: refracted-cue calc(var(--cycle) / 2) ease-out infinite;
   }
 }
-@keyframes scroll-cue {
+@keyframes beckon {
   0%,
-  36%,
+  32%,
   100% {
+    translate: 0 0;
+  }
+  14% {
+    translate: 0 4px;
+  }
+}
+@keyframes refracted-cue {
+  0%,
+  10% {
+    opacity: 0;
     transform: translateY(0);
   }
-  16% {
-    transform: translateY(5px);
+  17% {
+    opacity: 0.9;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-height: 775px) {
+  .hero-scroll {
+    margin-top: 6px;
   }
 }
 @media (min-width: 841px) {
   .conversion > strong {
     min-width: 11em;
     text-align: left;
-  }
-  .dispersion {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 15%,
-      black 32%,
-      #0007 43%,
-      #0003 53%,
-      #0001 85%
-    );
   }
 }
 @media (max-width: 840px) {
@@ -695,8 +725,15 @@ nav.open {
     width: 1.18em;
     height: 1.18em;
   }
-  .incident {
-    height: 1.5px;
+  .dispersion {
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(var(--exit) * 0.28),
+      #0004 calc(var(--exit) * 0.85),
+      #000 var(--exit),
+      #000c 60%,
+      #0007
+    );
   }
   .conversion {
     margin-top: 1.2svh;
@@ -737,6 +774,12 @@ nav.open {
   }
   .pulse-stage {
     row-gap: 5px;
+  }
+}
+@media (max-width: 740px) and (max-height: 620px) {
+  .hero {
+    --size: 20svh;
+    gap: 7px;
   }
 }
 /* The light and its caption share a path. The origin for the white pulse is
@@ -817,17 +860,26 @@ nav.open {
     animation: scatter var(--cycle) linear var(--delay) infinite both;
   }
   .emission i::before {
-    transform: translateY(-50%) rotate(calc(var(--branch) * 9deg));
+    transform: translateY(-50%) rotate(calc(var(--branch) * 11deg));
     transform-origin: right;
   }
 }
 @media (max-width: 840px) and (prefers-reduced-motion: no-preference) {
   /* The text stays in its reading order above and below the prism. */
-  .hero {
-    --spread: 5vw;
+  .emission.warm,
+  .emission.cool,
+  .emission i::after {
+    display: none;
   }
   .emission i {
-    animation-name: mobile-scatter;
+    animation: mobile-scatter var(--cycle) linear infinite;
+  }
+  .emission i::before {
+    width: 21vw;
+    height: 15vw;
+    transform: translate(50%, -50%);
+    background: radial-gradient(ellipse, #f4fbff66, transparent 65%);
+    filter: none;
   }
   .gains .icon {
     animation: glow var(--cycle) ease var(--delay) infinite;
@@ -920,7 +972,7 @@ nav.open {
   71%,
   100% {
     opacity: 0;
-    transform: translate(53vw, var(--rise));
+    transform: translate(53vw, 0);
   }
 }
 /* Changing text shadows during the pulse triggers layout on every frame.
@@ -949,22 +1001,43 @@ nav.open {
 }
 
 .trust {
+  background: #151517;
   justify-content: center;
-  gap: 32px;
-  margin: 38px auto 0;
-  width: fit-content;
-  color: var(--muted);
+  gap: clamp(50px, 10vw, 165px);
+  margin-top: clamp(52px, 6vw, 96px);
+  padding: clamp(36px, 4vw, 72px) 6%;
 }
-.trust b {
-  gap: 8px;
-  font-weight: 450;
-  font-size: 0.9rem;
+.trust > div {
+  gap: clamp(16px, 2vw, 32px);
+  color: #c6c6cb;
+  font-size: clamp(0.94rem, 1.25vw, 1.28rem);
 }
-.trust .icon {
-  font-size: 1.1rem;
+.trust strong {
+  display: block;
+  color: #fff;
+  font-size: clamp(1.35rem, 2.1vw, 2.15rem);
+  font-weight: 550;
+  margin-bottom: 2px;
 }
-.trust:hover {
-  color: white;
+.trust img {
+  width: clamp(88px, 8.5vw, 130px);
+  opacity: 0.88;
+  transition: opacity 0.25s;
+}
+.trust:hover img {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .trust {
+    flex-direction: column;
+    gap: 26px;
+  }
+  .trust > div {
+    width: min(100%, 320px);
+  }
+  .trust img {
+    width: clamp(70px, 21vw, 86px);
+  }
 }
 /* Existing campaign playback from main */
 .campaign-showcase {
@@ -1968,12 +2041,6 @@ footer {
   }
   .right {
     gap: 12px;
-  }
-  .trust {
-    gap: 18px;
-  }
-  .trust b {
-    font-size: 0.82rem;
   }
   .demo-title p {
     font-size: 0.96rem;

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="#f1f1f4" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>AICPA SOC 2</title>
+  <defs>
+    <path id="outer" d="M37.7 167.5a95 95 0 1 1 164.6 0"/>
+    <path id="inner" d="M34 169a99 99 0 0 0 172 0"/>
+  </defs>
+  <g fill="none" stroke="#f1f1f4">
+    <circle cx="120" cy="120" r="116" stroke-width="4"/>
+    <circle cx="120" cy="120" r="77" stroke-width="2.6"/>
+    <path d="M48 120h144M18 175l34-18m136 0 34 18" stroke-width="2.5"/>
+  </g>
+  <text font-size="19"><textPath href="#outer" startOffset="50%" textLength="372" lengthAdjust="spacingAndGlyphs">AICPA Service Organisation Control Reports</textPath></text>
+  <text font-size="12"><textPath href="#inner" startOffset="50%">SOC for Service Organizations</textPath></text>
+  <text x="120" y="110" font-size="40" font-weight="bold" textLength="111" lengthAdjust="spacingAndGlyphs">AICPA</text>
+  <text x="120" y="160" font-size="40" font-weight="bold" textLength="116" lengthAdjust="spacingAndGlyphs">SOC 2</text>
+</svg>
