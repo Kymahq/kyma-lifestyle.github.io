@@ -27,7 +27,7 @@ Point your agent at [the editorial workflow](_source/editorial.md). Use a featur
 
 ## Demo checks
 
-The homepage prism combines a glass render of the Kyma mark with CSS light effects. Its markup lives in `_source/hero.js`. Check the single white beam and spectrum at rest and during each pulse. Clicking the artwork should have no effect. Check pause and resume by keyboard or touch. With reduced motion enabled, the artwork and first outcome stay visible and static.
+The homepage prism combines a glass render of the Kyma mark with CSS light effects. The five illustrative examples and their markup live in `_source/hero.js`. Each pulse pairs one incoming request or business need with three results and a matching closing line. Check the single white beam and spectrum at rest and during each pulse. Clicking the artwork should have no effect. Check pause and resume by keyboard or touch. The arrows pause autoplay for reading. With reduced motion enabled, the artwork stays static and the arrows still switch examples.
 
 Scroll to the campaign demo and check each of the four conversations. With reduced motion enabled, the selected transcript is available immediately.
 
