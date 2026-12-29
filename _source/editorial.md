@@ -18,11 +18,20 @@ order: 5
 ---
 ```
 
-Use one clear answer up front, a practical workflow, an example, and a link to the relevant product or interactive demo. The template supplies the H1 and Kyma team byline. Use H2 for sections. The first three guides by ascending order appear on the homepage. A product also needs a short `name`. Products and solutions require a `guide` path and may include a `demo` key (loan, card or insurance) with a `label`. Use trusted Markdown only, since it can contain HTML.
+Use one clear answer up front, a practical workflow, an example, and a link to the relevant product or interactive demo. The template supplies the H1 and Kyma team byline. Use H2 for sections. The first three guides by ascending order appear on the homepage. Use trusted Markdown only, since it can contain HTML.
+
+## Catalogue
+
+Every catalogue entry needs a short `name` and a `guide` path as well as the fields above. For a working application example, add a `demo` key (loan, card or insurance) with a `label`.
+
+- Products use `topic` to group tools under Acquisition, Conversion or Measurement. Set `status` to Live, In development or Roadmap. Add the product slug to each applicable suite’s `products` list. Register an illustration in `_source/illustrations.js` or use an inline illustration in the build.
+- Solutions are purchasable suites. Use the same status vocabulary and list the individual products in display order. Measurement tools belong to one or both suites.
+- Industries represent institutions. List the relevant financial products in `journeys` using their slugs. Each entry in `_source/journeys` uses Lending, Banking, Insurance or Investments as its topic and should link back through at least one institution. Write an illustrative question, a precise decision or handoff and a useful measurement.
+- Keep directory labels and URL redirects in `_source/catalogue.js` in sync. Rebuild and check both directions of any new link.
 
 ## Visual style
 
-Use the original black prism artwork and silver mark with Instrument Sans and sentence case. Give each page one clear heading. Include release status in the description when a capability is still in development or on the roadmap. Use the existing templates for product details and guides. Illustrations are optional and live in `_source/illustrations.js`, keyed by the product filename without the extension.
+Use the original black prism artwork and silver mark with Instrument Sans and sentence case. Give each page one clear heading. The product and suite templates display release status and include it in metadata for future work. Use the existing templates for product details and guides.
 
 Use motion to show what the visitor changed. Keep labels readable throughout, give keyboard and touch users the same actions and check the result with reduced motion enabled.
 

@@ -1,8 +1,18 @@
+import { lens, application } from "./optics.js";
 import { illustrations } from "./illustrations.js";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { marked } from "marked";
-import { parse } from "yaml";
+import {
+  guides,
+  products,
+  solutions,
+  industries,
+  journeys,
+  productGroups,
+  journeyGroups,
+  select,
+  redirects,
+} from "./catalogue.js";
 import {
   header,
   footer,
@@ -13,6 +23,9 @@ import {
   illustration,
   trust,
   book,
+  icon,
+  listLinks,
+  arrow,
 } from "./layout.js";
 
 const base = "https://kymahq.com";
@@ -99,32 +112,8 @@ ${footer}
   for (const [, name] of html.matchAll(/icons\.svg#([\w-]+)/g)) icons.add(name);
   write(url.slice(1) + (url.endsWith("/") ? "index.html" : ""), html);
 }
-function collection(folder) {
-  return readdirSync("_source/" + folder)
-    .filter((f) => f.endsWith(".md"))
-    .sort()
-    .map((file) => {
-      const source = read("_source/" + folder + "/" + file);
-      const [, meta, body] =
-        source.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n([\s\S]+)$/) || [];
-      if (!meta) throw Error("Missing metadata in " + file);
-      const data = parse(meta);
-      for (const field of ["title", "description", "topic"])
-        if (!data[field]) throw Error(file + " needs " + field);
-      return {
-        ...data,
-        slug: file.slice(0, -3),
-        url: "/" + folder + "/" + file.replace(".md", "") + "/",
-        html: marked.parse(body),
-      };
-    })
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-}
-const guides = collection("guides");
-const products = collection("products");
-const solutions = collection("solutions");
-const intro = (title, description, action = "", art = "") =>
-  `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>${art}</div></div>`;
+const intro = (title, description, action = "", art = "", availability = "") =>
+  `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1>${availability}<p>${esc(description)}</p>${action}</div>${art}</div></div>`;
 page(
   "/",
   "The AI front office for BFSI",
@@ -149,29 +138,116 @@ for (const item of guides) {
     { article: true },
   );
 }
-for (const item of [...products, ...solutions]) {
+const statusLine = (item) =>
+  item.status
+    ? `<span class="availability"${item.status === "Live" ? " data-live" : ""}>${item.status}</span>`
+    : "";
+const links = (title, items) =>
+  items.length ? `<strong>${title}</strong>${listLinks(items)}` : "";
+function directory(groups) {
+  return `<div class="wrap index-list">${groups.map(({ name, items }) => `<section id="${name.toLowerCase().replaceAll(" ", "-")}"><h2>${name}</h2><div class="reading">${items.map((i) => `<a href="${i.url}"><h3>${i.name}${statusLine(i)}</h3><p>${esc(i.description)}</p>${icon("arrow-up-right")}</a>`).join("")}</div></section>`).join("")}</div>`;
+}
+function indexPage(slug, title, description, groups) {
+  page(
+    "/" + slug + "/",
+    title,
+    description,
+    intro(title, description) + directory(groups),
+  );
+}
+indexPage(
+  "products",
+  "Kyma products",
+  "Explore the tools inside our Acquisition and Conversion suites. Measurement connects the two, from visibility in AI answers to completed applications.",
+  productGroups,
+);
+indexPage(
+  "industries",
+  "Industries",
+  "Find your institution and see how to guide customers through the products you offer.",
+  [{ name: "Institutions", items: industries }],
+);
+indexPage(
+  "journeys",
+  "Financial products",
+  "Explore sample customer journeys by financial product, from the first question to the checks your team needs.",
+  journeyGroups,
+);
+page(
+  "/solutions/",
+  "Acquisition and Conversion",
+  "Two suites for financial institutions, from discovery to a completed application.",
+  intro(
+    "Kyma solutions",
+    "Choose the suite that fits your team. Each includes the products and measurement tools for that part of the customer journey.",
+  ) +
+    `<div class="wrap suite-index">${solutions.map((s) => `<section class="chapter"><div><h2>${s.name}</h2>${statusLine(s)}<p>${s.description}</p>${arrow("Explore " + s.name, s.url)}</div>${s.slug === "acquisition" ? lens : application}</section>`).join("")}</div>`,
+);
+for (const item of [...products, ...solutions, ...industries, ...journeys]) {
+  const product = products.includes(item),
+    suite = solutions.includes(item);
   const action = item.demo ? demoLink(item.label, item.demo) : book;
-  const related = guides.find((g) => g.url === item.guide);
-  if (!related) throw Error("Check guide for " + item.title);
+  const guide = guides.find((g) => g.url === item.guide);
+  if (!guide) throw Error("Check guide for " + item.title);
+  let aside = "";
+  if (product) {
+    const parents = solutions.filter((s) => s.products.includes(item.slug));
+    if (!parents.length) throw Error("Missing suite for " + item.slug);
+    aside =
+      links("Included in", parents) +
+      links(
+        "Related products",
+        products.filter((p) => p.topic === item.topic && p !== item),
+      ) +
+      arrow("All products", "/products/");
+  } else if (suite) {
+    aside =
+      links("Explore both suites", solutions) +
+      arrow("All products", "/products/");
+  } else if (item.journeys) {
+    aside =
+      links("Financial products", select(journeys, item.journeys)) +
+      arrow("All industries", "/industries/");
+  } else {
+    const parents = industries.filter((i) => i.journeys.includes(item.slug));
+    if (!parents.length) throw Error("Missing industry for " + item.slug);
+    aside =
+      links("Industries", parents) +
+      arrow("All financial products", "/journeys/");
+  }
+  if (!product && !suite) aside += links("Kyma solutions", solutions);
+  const art =
+    {
+      "ai-sales-agent": application,
+      "demand-explorer": lens,
+      acquisition: lens,
+      conversion: application,
+    }[item.slug] ?? (product ? illustration(item.slug) : "");
+  const title = product ? "Kyma " + item.name : suite ? item.name : item.title;
+  const description =
+    (item.status && item.status !== "Live" ? item.status + ". " : "") +
+    item.description;
   page(
     item.url,
     item.title,
-    item.description,
-    intro(
-      item.name ? "Kyma " + item.name : item.title,
-      item.description,
-      action,
-      illustrations.some(([id]) => id === item.slug) && item.name
-        ? illustration(item.slug)
-        : "",
-    ) +
-      `
-    <div class="wrap detail"><article class="prose">${item.html}</article>
-    <aside><strong>Explore the platform</strong>${products
-      .filter((p) => p !== item)
-      .map((p) => `<a href="${p.url}">${esc(p.name)}</a>`)
-      .join("")}
-    <strong>Related guide</strong><a href="${related.url}">${esc(related.title)}</a></aside></div>`,
+    description,
+    intro(title, item.description, action, art, statusLine(item)) +
+      `<div class="wrap detail"><article class="prose">${item.html}</article><aside>${aside}<strong>Related guide</strong><a href="${guide.url}">${esc(guide.title)}</a></aside></div>` +
+      (suite
+        ? directory([
+            {
+              name: "Included products",
+              items: select(products, item.products),
+            },
+          ])
+        : ""),
+  );
+}
+for (const [from, to] of Object.entries(redirects)) {
+  if (!urls.has(to) || urls.has(from)) throw Error("Invalid redirect " + from);
+  write(
+    from.slice(1) + "index.html",
+    `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Page moved | Kyma</title><link rel="canonical" href="${base + to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">Continue to Kyma</a></body></html>`,
   );
 }
 for (const [key, title] of [

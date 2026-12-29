@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+<defs>
+  <linearGradient id="wire" x2="1" y2=".55">
+    <stop stop-color="#777"/>
+    <stop offset=".32" stop-color="white"/>
+    <stop offset=".56" stop-color="#888"/>
+    <stop offset=".72" stop-color="#f5ebdc"/>
+    <stop offset=".79" stop-color="#fe7615"/>
+    <stop offset=".86" stop-color="#d8d8d4"/>
+    <stop offset="1" stop-color="#666"/>
+  </linearGradient>
+</defs>
+<g fill="#101010" stroke="url(#wire)" stroke-width="1.45" stroke-linejoin="round"><path d="M85 169v-52l55-47v52z"/>
+<path d="M102 169v-72l55-47v72z"/>
+<path d="M119 169v-92l55-47v92z"/>
+<path d="M136 169v-52l55-47v52z"/>
+<path d="M153 169v-72l55-47v72z"/>
+<path d="M170 169v-92l55-47v92z"/>
+<path d="M187 169v-52l55-47v52z"/>
+<path d="M204 169v-72l55-47v72z"/>
+<path d="M221 169v-92l55-47v92z"/>
+<path d="M238 169v-52l55-47v52z"/></g>
+</svg>

@@ -1,3 +1,11 @@
+import {
+  productGroups,
+  solutions,
+  industries,
+  journeys,
+  select,
+} from "./catalogue.js";
+import { lens, application } from "./optics.js";
 import { hero } from "./hero.js";
 export const booking = "https://cal.com/kymavatsal/30min";
 export const icon = (name) =>
@@ -7,51 +15,19 @@ export const logo =
 export const book = `<a class="button primary" data-event="book_demo" href="${booking}" target="_blank" rel="noopener noreferrer">Book a demo ${icon("arrow-up-right")}</a>`;
 const groups = {
   Products: [
-    [
-      "Interface",
-      "/products/interface/",
-      "workflow",
-      "Build guided applications",
-    ],
-    [
-      "Journey builder",
-      "/products/journey-builder/",
-      "git-fork",
-      "Design, validate and test each step",
-    ],
-    [
-      "Measure",
-      "/products/measure/",
-      "chart-no-axes-combined",
-      "Understand drop-offs",
-    ],
-    ["Market", "/products/market/", "radar", "Explore AI discovery"],
-    [
-      "Agent interfaces",
-      "/products/agent-interfaces/",
-      "bot",
-      "Preview delegated applications",
-    ],
+    ["All products", "/products/"],
+    ...productGroups.map(({ name }) => [
+      name,
+      "/products/#" + name.toLowerCase(),
+    ]),
   ],
   Solutions: [
-    [
-      "Personal loans",
-      "/solutions/personal-loans/",
-      "landmark",
-      "Guide borrowers through an application",
-    ],
-    [
-      "Credit cards",
-      "/solutions/credit-cards/",
-      "credit-card",
-      "Help customers choose a card",
-    ],
-    [
-      "Health insurance",
-      "/solutions/health-insurance/",
-      "heart-pulse",
-      "Explain coverage as people apply",
-    ],
+    ["All solutions", "/solutions/"],
+    ...solutions.map((s) => [s.name, s.url]),
+  ],
+  Industries: [
+    ["All industries", "/industries/"],
+    ["Financial products", "/journeys/"],
   ],
   Resources: [
     ["Guides", "/guides/", "book-open", "Practical notes for financial teams"],
@@ -64,14 +40,46 @@ const groups = {
     ["Contact", "mailto:vatsal@kymahq.com", "mail", "Get in touch"],
   ],
 };
+export const arrow = (label, url) =>
+  `<a class="forward" href="${url}">${label} ${icon("arrow-right")}</a>`;
+export const listLinks = (items) =>
+  items.map((item) => `<a href="${item.url}">${item.name}</a>`).join("");
+const columns = {
+  Products: productGroups,
+  Industries: [
+    { name: "By institution", items: industries.slice(0, 4) },
+    { name: "", items: industries.slice(4) },
+    {
+      name: "By financial product",
+      items: select(journeys, [
+        "personal-loans",
+        "credit-cards",
+        "health-insurance",
+        "corporate-bonds",
+      ]),
+    },
+  ],
+};
+function dropdown(name, items) {
+  if (columns[name])
+    return `<div class="directory"><div class="columns">${columns[name].map(({ name, items }) => `<div><span>${name}</span>${listLinks(items)}</div>`).join("")}</div>
+    <div class="directory-end">${arrow(...items[0])}${name === "Industries" ? arrow("All financial products", "/journeys/") : ""}</div></div>`;
+  if (name === "Solutions")
+    return `<div>${solutions.map((s) => `<a href="${s.url}"><span>${s.name}<small>${s.slug === "acquisition" ? "Find demand · In development" : "Complete applications · Live"}</small></span></a>`).join("")}${arrow(...items[0])}</div>`;
+  return `<div>${items.map(([label, url, i, desc]) => `<a href="${url}">${icon(i)}<span>${label}<small>${desc}</small></span></a>`).join("")}</div>`;
+}
 const nav = Object.entries(groups)
   .map(
-    ([name, items]) => `<details class="menu">
+    ([
+      name,
+      items,
+    ]) => `<details class="menu${columns[name] ? " wide" : ""}" name="navigation">
   <summary>${name} ${icon("chevron-down")}</summary>
-  <div>${items.map(([label, url, i, desc]) => `<a href="${url}">${icon(i)}<span>${label}<small>${desc}</small></span></a>`).join("")}</div>
+  ${dropdown(name, items)}
 </details>`,
   )
   .join("");
+
 export const header = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">${logo}
 <nav aria-label="Main" id="nav">${nav}</nav>
@@ -166,40 +174,56 @@ ${[
 <noscript>Turn on JavaScript to try the simulated application.</noscript></div>
 <p class="caption">This demo uses fictional data. No application is submitted.</p></section></div>
 ${trust()}
-<section class="band wrap" id="products">
-<h2>Kyma products</h2>
-<div class="features">
-${[
-  [
-    "interface",
-    "Interface",
-    "Guide applicants through each step, answer questions and send completed applications to your systems.",
-  ],
-  [
-    "measure",
-    "Measure",
-    "See where applicants leave, what they ask and how completion rates differ across journeys.",
-  ],
-  [
-    "market",
-    "Market",
-    "In development. Find the questions customers ask AI about financial products and decide what to answer first.",
-  ],
-]
-  .map(
-    ([id, name, description]) => `<a class="feature" href="/products/${id}/">
-${illustration(id)}<h3>${name} ${icon("arrow-up-right")}</h3><p>${description}</p></a>`,
-  )
-  .join("")}
-</div>
-<div class="tools">
-<div><h3><a href="/products/journey-builder/">Journey builder ${icon("arrow-right")}</a></h3>
-<p>Test the questions and handoffs in your application before customers use it.</p></div>
-<div><h3><a href="/products/agent-interfaces/">Agent interfaces ${icon("arrow-right")}</a></h3>
-<p>On the roadmap. Let a customer authorise an AI agent to research or apply for a product on their behalf.</p></div>
-</div>
-</section>
+${story()}
+${industryPicker()}
 <section id="guides" class="band wrap"><div class="row"><h2>Guides for financial teams</h2><a href="/guides/">All guides ${icon("arrow-right")}</a></div>${guideList(guides.slice(0, 3))}</section>`;
 }
 export const illustration = (id) =>
   `<img class="art" width="400" height="220" src="/assets/products/${id}.svg" alt="">`;
+
+function story() {
+  return `<section class="wrap band story" id="products">
+  <h2>From a question to an application</h2>
+  <div class="chapter">
+    <div>
+      <h3>Acquisition</h3><span class="availability">In development</span>
+      <p>Find the questions customers ask AI before they reach your website.</p>
+      <p>What if your home loan page only mentions payslips? <a href="/products/demand-explorer/">Demand Explorer</a> will help you spot questions from business owners and decide which income requirements to clarify.</p>
+      ${arrow("Explore Acquisition", "/solutions/acquisition/")}
+    </div>
+    ${lens}
+  </div>
+  <div class="chapter">
+    <div>
+      <h3>Conversion</h3><span class="availability" data-live>Live</span>
+      <p>Let borrowers apply in their own words.</p>
+      <p>A business owner asks for a ₹60 lakh home loan on your website or WhatsApp. Your <a href="/products/ai-sales-agent/">AI Sales Agent</a> fills in the application, asks for the right income records and gets permission to submit it to you.</p>
+      ${arrow("Explore Conversion", "/solutions/conversion/")}
+    </div>
+    ${application}
+  </div>
+  <div class="feedback">
+    <h3>“Which year’s tax return do I need?”</h3>
+    <div><p><a href="/products/journey-analytics/">Journey Analytics</a> shows you where borrowers stop and what they ask. If this question keeps coming up, test a clearer checklist in <a href="/products/journey-studio/">Journey Studio</a>.</p>
+    ${arrow("See all products", "/products/")}</div>
+  </div>
+</section>`;
+}
+
+function industryPicker() {
+  return `<section class="sectors" id="industries"><div class="wrap band">
+  <div class="row"><h2>Kyma for your industry</h2>${arrow("All industries", "/industries/")}</div>
+  <div class="selections"><div class="choices">${industries.map((i) => `<a href="${i.url}" id="pick-${i.slug}">${i.name} ${icon("chevron-right")}</a>`).join("")}</div>
+  ${industries
+    .map(
+      (
+        i,
+        index,
+      ) => `<div class="sector" id="show-${i.slug}" ${index ? "hidden" : ""}>
+    <p>${i.description}</p><div>${listLinks(select(journeys, i.journeys))}</div>
+    ${arrow("Explore " + (i.name === "NBFCs" ? i.name : i.name.toLowerCase()), i.url)}
+  </div>`,
+    )
+    .join("")}</div>
+</div></section>`;
+}

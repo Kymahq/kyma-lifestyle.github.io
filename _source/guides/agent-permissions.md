@@ -32,4 +32,4 @@ Also define what happens when authority has expired, the user withdraws permissi
 
 A useful receipt identifies the institution, action, application reference, time and status. Where a decision is pending, say who will make it. That distinction matters as much in a conversation with an agent as it does on a web form.
 
-[Explore Kyma’s roadmap for agent interfaces](/products/agent-interfaces/) or [see the guided application experience available today](/products/interface/).
+[Explore Kyma Agent Gateway](/products/agent-gateway/) or [see the guided application experience available today](/products/ai-sales-agent/).

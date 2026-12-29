@@ -26,4 +26,4 @@ Give the direct answer near the top. Follow it with the conditions, a worked exa
 
 Track whether a relevant page appears among retrieved results, whether the final answer cites it and whether that answer accurately describes the product. Record the prompt, system and date. Repeat across reasonable variations in wording. One favourable answer is weak evidence of consistent visibility.
 
-[Read about Kyma Market](/products/market/), our work in progress on AI search planning for financial institutions in India.
+[Read about Kyma Demand Explorer](/products/demand-explorer/), our work in progress on AI search planning for financial institutions in India.

@@ -13,6 +13,7 @@ toggle.onclick = () => {
   else {
     nav.classList.add("open");
     toggle.setAttribute("aria-expanded", "true");
+    nav.querySelector("summary").focus({ preventScroll: true });
   }
 };
 for (const menu of menus) {
@@ -68,4 +69,73 @@ if (location.pathname === "/") {
   if (location.hash === "#team") location.replace("/about/#team");
   else if (aliases[location.hash])
     document.getElementById(aliases[location.hash])?.scrollIntoView();
+}
+
+// Follow a real link without JS. With JS, preview each institution in place.
+const choices = $(".choices");
+if (choices) {
+  const tabs = [...choices.children];
+  const panels = [...document.querySelectorAll(".sector")];
+  const picker = document.createElement("select");
+  picker.setAttribute("aria-label", "Industry");
+  picker.className = "industry-picker";
+  tabs.forEach((tab) => picker.add(new Option(tab.textContent.trim())));
+  picker.onchange = () => activate(picker.selectedIndex);
+  choices.before(picker);
+  choices.setAttribute("role", "tablist");
+  choices.setAttribute("aria-label", "Industries");
+  choices.setAttribute("aria-orientation", "vertical");
+  function activate(index) {
+    picker.selectedIndex = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", i === index);
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[i].id);
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", tab.id);
+    tab.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      activate(i);
+    });
+    tab.addEventListener("keydown", (e) => {
+      const position = {
+        ArrowUp: i - 1,
+        ArrowDown: i + 1,
+        Home: 0,
+        End: tabs.length - 1,
+        " ": i,
+      }[e.key];
+      if (position === undefined) return;
+      e.preventDefault();
+      const target = (position + tabs.length) % tabs.length;
+      activate(target);
+      tabs[target].focus();
+    });
+  });
+  activate(0);
+}
+// Run each short reveal once, when the illustration enters the viewport.
+if (
+  "IntersectionObserver" in window &&
+  !matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("in-view");
+        reveal.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.35 },
+  );
+  document
+    .querySelectorAll(".optic")
+    .forEach((element) => reveal.observe(element));
 }

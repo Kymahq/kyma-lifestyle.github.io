@@ -33,4 +33,4 @@ Agree on a stable submission reference. Check the original status before retryin
 
 Before launch, walk through a corrected amount, a declined consent request, a duplicate tap and a delayed acknowledgement. Have one reviewer watch the borrower’s screen and another check the record in the lender’s test system. Compare what each side believes happened.
 
-[See how Kyma connects journey steps](/products/interface/) or [try the borrower view](/?journey=loan#demo).
+[See how Kyma connects journey steps](/products/ai-sales-agent/) or [try the borrower view](/?journey=loan#demo).

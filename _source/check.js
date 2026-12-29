@@ -1,3 +1,11 @@
+import {
+  redirects,
+  products,
+  journeys,
+  productGroups,
+  journeyGroups,
+  solutions,
+} from "./catalogue.js";
 import { readFileSync, existsSync } from "node:fs";
 import { strict as assert } from "node:assert";
 const host = "https://kymahq.com";
@@ -11,6 +19,8 @@ const filepath = (url) =>
   url.pathname.slice(1) + (url.pathname.endsWith("/") ? "index.html" : "");
 for (const address of pages) {
   const html = read(filepath(new URL(address)));
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size, "Duplicate id on " + address);
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   const description = html.match(
     /<meta name="description" content="(.+?)">/,
@@ -53,3 +63,25 @@ console.log(
     pages.length +
     " pages.",
 );
+
+for (const [from, to] of Object.entries(redirects)) {
+  const stub = read(filepath(new URL(from, host)));
+  assert(!pages.includes(host + from) && pages.includes(host + to), from);
+  assert(stub.includes('rel="canonical" href="' + host + to + '"'), from);
+  assert(stub.includes('content="0; url=' + to + '"'), from);
+}
+for (const [collection, groups] of [
+  [products, productGroups],
+  [journeys, journeyGroups],
+]) {
+  const members = groups.flatMap((g) => g.items);
+  for (const item of collection)
+    assert(members.includes(item), "Unlisted " + item.url);
+}
+for (const item of [...products, ...solutions]) {
+  assert(
+    ["Live", "In development", "Roadmap"].includes(item.status),
+    "Missing or invalid status on " + item.url,
+  );
+}
+console.log("Verified catalogue groups, availability and legacy URLs.");

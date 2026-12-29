@@ -32,4 +32,4 @@ Use the application reference across sessions. If someone opens the web form twi
 
 Some people return on their own. To estimate the effect of a reminder, randomly hold back a comparable group where appropriate and compare acknowledged submissions over the same period. Report the difference in percentage points alongside both group sizes. With a small test, repeat it before drawing a strong conclusion.
 
-[Explore funnel measurement](/products/measure/) or [try the sample loan journey](/?journey=loan#demo). Pause at consent and inspect the funnel before and after you resume.
+[Explore funnel measurement](/products/journey-analytics/) or [try the sample loan journey](/?journey=loan#demo). Pause at consent and inspect the funnel before and after you resume.
