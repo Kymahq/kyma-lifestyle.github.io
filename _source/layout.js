@@ -175,7 +175,7 @@ ${[
 <p class="caption">This demo uses fictional data. No application is submitted.</p></section></div>
 ${trust()}
 ${story()}
-${industryPicker()}
+${industryList()}
 <section id="guides" class="band wrap"><div class="row"><h2>Guides for financial teams</h2><a href="/guides/">All guides ${icon("arrow-right")}</a></div>${guideList(guides.slice(0, 3))}</section>`;
 }
 export const illustration = (id) =>
@@ -205,20 +205,12 @@ function story() {
 </section>`;
 }
 
-function industryPicker() {
+function industryList() {
   return `<section class="sectors" id="industries"><div class="wrap band">
-  <div class="row"><h2>Kyma for your industry</h2>${arrow("All industries", "/industries/")}</div>
-  <div class="selections"><div class="choices">${industries.map((i) => `<a href="${i.url}" id="pick-${i.slug}">${i.name} ${icon("chevron-right")}</a>`).join("")}</div>
-  ${industries
-    .map(
-      (
-        i,
-        index,
-      ) => `<div class="sector" id="show-${i.slug}" ${index ? "hidden" : ""}>
-    <p>${i.description}</p><div>${listLinks(select(journeys, i.journeys))}</div>
-    ${arrow("Explore " + (i.name === "NBFCs" ? i.name : i.name.toLowerCase()), i.url)}
-  </div>`,
-    )
-    .join("")}</div>
+  <h2>Built for financial services</h2>
+  <ul class="industry-list">
+    ${industries.map(({ name, url }) => `<li><a href="${url}"><span>${name.replace(" and ", " &amp; ")}</span></a></li>`).join("")}
+  </ul>
+  <a class="by-product" href="/journeys/">Explore by financial product</a>
 </div></section>`;
 }
