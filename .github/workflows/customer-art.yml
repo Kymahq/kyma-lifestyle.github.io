@@ -1,0 +1,46 @@
+name: Prepare homepage customer artwork
+on:
+  pull_request:
+    paths: ['.github/workflows/customer-art.yml']
+permissions:
+  contents: read
+jobs:
+  artwork:
+    if: github.head_ref == 'feat/kyma-front-office'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare PNG assets for design review
+        run: |
+          python3 -m pip install --quiet Pillow
+          mkdir artwork
+          node --input-type=module -e 'import { customers } from "./_source/customers.js"; console.log(JSON.stringify(customers))' > customers.json
+          python3 - <<'PY'
+          from PIL import Image
+          import json, io, subprocess, sys
+          Image.MAX_IMAGE_PIXELS = 12000000
+          failures = []
+          for slug, name, src in json.load(open('customers.json')):
+              if src.startswith('/assets/customers/'):
+                  continue
+              try:
+                  body = subprocess.check_output(['curl', '--fail', '--silent', '--show-error', '--proto', '=https', '--max-time', '20', '--max-filesize', '4000000', src])
+                  image = Image.open(io.BytesIO(body), formats=['JPEG', 'PNG', 'WEBP'])
+                  print(name, image.size)
+                  mark = image.convert('RGBA')
+                  mark.crop(mark.getbbox()).save('artwork/' + slug + '.png', optimize=True)
+              except Exception as error:
+                  failures.append(name)
+                  print(error)
+          if failures:
+              sys.exit('Missing artwork for ' + ', '.join(failures))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: customer-art
+          path: artwork/*.png
+          retention-days: 1
