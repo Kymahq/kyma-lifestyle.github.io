@@ -1,3 +1,4 @@
+import { customerSection } from "./customers.js";
 import {
   productGroups,
   solutions,
@@ -129,6 +130,7 @@ export function guideList(articles) {
 }
 export function home(guides, campaigns) {
   return `${hero(icon)}
+${customerSection()}
 <div class="wrap" id="demo" tabindex="-1">
 ${campaigns}
 <section id="practice" hidden aria-label="Interactive demo using fictional data">

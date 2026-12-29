@@ -967,6 +967,123 @@ nav.open {
   }
 }
 
+/* Two centred rows share the same column pitch. */
+.customers {
+  margin: auto;
+  width: min(92%, 1100px);
+  padding: clamp(44px, 5vw, 72px) 0 clamp(18px, 3vw, 42px);
+  text-align: center;
+}
+.customers h2 {
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  color: var(--silver);
+  line-height: 1.3;
+}
+.customers ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(28px, 3.2vw, 44px);
+  row-gap: clamp(24px, 3.1vw, 40px);
+}
+.customer {
+  position: relative;
+  flex: 0 0 20%;
+  min-width: 0;
+  height: clamp(48px, 5.5vw, 66px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #d8d8d4;
+  line-height: 1.18;
+  font-size: clamp(1rem, 1.65vw, 1.38rem);
+}
+.customer-filters {
+  position: absolute;
+}
+.customer-art {
+  width: 78%;
+  height: 84%;
+  filter: brightness(0) invert(0.84);
+  transition: filter 0.22s ease;
+}
+.customer-art:not(.loaded) {
+  position: absolute;
+  clip-path: inset(100%);
+}
+.customer-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: white;
+  filter: url("#ink");
+}
+.customer:not(.customer-finkurve) .loaded + span {
+  display: none;
+}
+.customer-paisabazaar .customer-art {
+  width: 84%;
+}
+.customer-abcd .customer-art,
+.customer-bajaj-markets .customer-art,
+.customer-bankbazaar .customer-art {
+  height: 100%;
+}
+.customer-smfg .customer-art {
+  width: 64%;
+}
+.customer-finkurve .customer-art {
+  width: auto;
+  height: 64%;
+  aspect-ratio: 1;
+  margin-right: 0.14em;
+}
+.customer-bankbazaar img,
+.customer-finkurve img {
+  background-color: black;
+  filter: url("#light-ink");
+}
+@media (hover: hover) and (pointer: fine) {
+  .customer:hover .customer-art {
+    filter: brightness(1) invert(0);
+  }
+}
+@media (max-width: 740px) {
+  .customers h2 {
+    max-width: 21ch;
+    margin: auto;
+  }
+  .customer {
+    flex-basis: 33.333%;
+    height: clamp(36px, 10.5vw, 56px);
+    font-size: clamp(0.875rem, 3.55vw, 1.1rem);
+  }
+  .customer-art {
+    width: 85%;
+  }
+  .customer-finkurve .customer-art {
+    width: auto;
+    height: 53%;
+    margin-right: 0;
+  }
+  .customer-smfg .customer-art {
+    width: 78%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .customers.in-view ul {
+    animation: customer-fade 0.55s ease-out both;
+  }
+}
+@keyframes customer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .trust {
   background: #151517;
   justify-content: center;
