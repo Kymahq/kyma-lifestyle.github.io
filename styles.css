@@ -989,66 +989,44 @@ nav.open {
   row-gap: clamp(24px, 3.1vw, 40px);
 }
 .customer {
-  position: relative;
   flex: 0 0 20%;
   min-width: 0;
   height: clamp(48px, 5.5vw, 66px);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  color: #d8d8d4;
-  line-height: 1.18;
-  font-size: clamp(1rem, 1.65vw, 1.38rem);
 }
-.customer-filters {
-  position: absolute;
-}
-.customer-art {
-  width: 78%;
-  height: 84%;
+.customer img {
+  width: 74%;
+  height: 85%;
+  object-fit: contain;
   filter: brightness(0) invert(0.84);
   transition: filter 0.22s ease;
 }
-.customer-art:not(.loaded) {
-  position: absolute;
-  clip-path: inset(100%);
-}
-.customer-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background-color: white;
-  filter: url("#ink");
-}
-.customer:not(.customer-finkurve) .loaded + span {
-  display: none;
-}
-.customer-paisabazaar .customer-art {
-  width: 84%;
-}
-.customer-abcd .customer-art,
-.customer-bajaj-markets .customer-art,
-.customer-bankbazaar .customer-art {
+.customer-abcd img {
   height: 100%;
 }
-.customer-smfg .customer-art {
+.customer-smfg img {
+  height: 100%;
   width: 64%;
 }
-.customer-finkurve .customer-art {
-  width: auto;
-  height: 64%;
-  aspect-ratio: 1;
-  margin-right: 0.14em;
+.customer-prefr img {
+  width: 58%;
 }
-.customer-bankbazaar img,
+.customer-finkurve {
+  font-weight: 600;
+  color: #d6d6d6;
+  font-size: clamp(1rem, 1.65vw, 1.38rem);
+  gap: 0.22em;
+}
 .customer-finkurve img {
-  background-color: black;
-  filter: url("#light-ink");
+  width: 1.25em;
+  height: 1.25em;
 }
 @media (hover: hover) and (pointer: fine) {
-  .customer:hover .customer-art {
-    filter: brightness(1) invert(0);
+  .customer:hover img {
+    /* Keep the black lettering readable when the colours return. */
+    filter: brightness(1.55) invert(0) contrast(0.55);
   }
 }
 @media (max-width: 740px) {
@@ -1056,21 +1034,42 @@ nav.open {
     max-width: 21ch;
     margin: auto;
   }
+  .customers ul {
+    max-width: 400px;
+    margin-inline: auto;
+    row-gap: clamp(14px, 4.5vw, 21px);
+  }
   .customer {
-    flex-basis: 33.333%;
-    height: clamp(36px, 10.5vw, 56px);
-    font-size: clamp(0.875rem, 3.55vw, 1.1rem);
+    flex-basis: 50%;
+    height: clamp(40px, 12vw, 52px);
   }
-  .customer-art {
-    width: 85%;
+  .customer-paisabazaar img {
+    width: 80%;
   }
-  .customer-finkurve .customer-art {
-    width: auto;
-    height: 53%;
-    margin-right: 0;
+  .customer-paisabazaar,
+  .customer-bankbazaar {
+    order: -1;
   }
-  .customer-smfg .customer-art {
-    width: 78%;
+  .customer-finkurve {
+    font-size: min(4.5vw, 1.25rem);
+  }
+  /* Shorter marks share the last row, with the square ABCD lockup centred. */
+  .customer-prefr,
+  .customer-abcd,
+  .customer-bajaj-markets {
+    order: 1;
+    flex-basis: 33.3%;
+    height: clamp(55px, 16.5vw, 72px);
+  }
+  .customer-abcd,
+  .customer-bajaj-markets {
+    order: 2;
+  }
+  .customer-prefr img {
+    width: 70%;
+  }
+  .customer-bajaj-markets img {
+    width: 82%;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

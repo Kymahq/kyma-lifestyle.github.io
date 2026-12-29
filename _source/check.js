@@ -85,3 +85,14 @@ for (const item of [...products, ...solutions]) {
   );
 }
 console.log("Verified catalogue groups, availability and legacy URLs.");
+
+const customerImages = read("index.html").match(
+  /<section class="customers"[^>]*>([\s\S]*?)<\/section>/,
+)?.[1];
+assert(customerImages?.includes("<img "), "Missing homepage customer logos");
+for (const [, src] of customerImages.matchAll(/\bsrc="([^"]+)"/g)) {
+  assert(
+    /^\/assets\/customers\/[\w-]+\.(webp|svg|png)$/.test(src),
+    "Customer logos must be hosted locally: " + src,
+  );
+}

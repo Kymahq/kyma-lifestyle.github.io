@@ -85,15 +85,6 @@ $(".industry-list")?.addEventListener("pointermove", (event) => {
   label.style.setProperty("--glint", x + "px");
 });
 
-// Keep each customer name visible until the corresponding artwork loads.
-for (const mark of document.querySelectorAll(".customer img")) {
-  const show = () => {
-    if (mark.naturalWidth) mark.parentElement.classList.add("loaded");
-  };
-  if (mark.complete) show();
-  else mark.addEventListener("load", show, { once: true });
-}
-
 // Run each short reveal once, when the illustration enters the viewport.
 if (
   "IntersectionObserver" in window &&
