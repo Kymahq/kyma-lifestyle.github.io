@@ -65,7 +65,7 @@ function dropdown(name, items) {
     return `<div class="directory"><div class="columns">${columns[name].map(({ name, items }) => `<div><span>${name}</span>${listLinks(items)}</div>`).join("")}</div>
     <div class="directory-end">${arrow(...items[0])}${name === "Industries" ? arrow("All financial products", "/journeys/") : ""}</div></div>`;
   if (name === "Solutions")
-    return `<div>${solutions.map((s) => `<a href="${s.url}"><span>${s.name}<small>${s.slug === "acquisition" ? "Find demand · In development" : "Complete applications · Live"}</small></span></a>`).join("")}${arrow(...items[0])}</div>`;
+    return `<div>${solutions.map((s) => `<a href="${s.url}"><span>${s.name}<small>${s.slug === "acquisition" ? "Reach customers comparing products" : "Help customers finish applying"}</small></span></a>`).join("")}${arrow(...items[0])}</div>`;
   return `<div>${items.map(([label, url, i, desc]) => `<a href="${url}">${icon(i)}<span>${label}<small>${desc}</small></span></a>`).join("")}</div>`;
 }
 const nav = Object.entries(groups)
@@ -183,29 +183,24 @@ export const illustration = (id) =>
 
 function story() {
   return `<section class="wrap band story" id="products">
-  <h2>From a question to an application</h2>
+  <h2>How Kyma helps you sell</h2>
   <div class="chapter">
     <div>
-      <h3>Acquisition</h3><span class="availability">In development</span>
-      <p>Find the questions customers ask AI before they reach your website.</p>
-      <p>What if your home loan page only mentions payslips? <a href="/products/demand-explorer/">Demand Explorer</a> will help you spot questions from business owners and decide which income requirements to clarify.</p>
+      <h3>Acquisition</h3>
+      <p>Make the shortlist when customers ask AI.</p>
+      <p>Which lenders accept business income for a home loan? Find the questions your customers ask, answer them on your product pages and build campaigns around those needs.</p>
       ${arrow("Explore Acquisition", "/solutions/acquisition/")}
     </div>
     ${lens}
   </div>
   <div class="chapter">
     <div>
-      <h3>Conversion</h3><span class="availability" data-live>Live</span>
-      <p>Let borrowers apply in their own words.</p>
-      <p>A business owner asks for a ₹60 lakh home loan on your website or WhatsApp. Your <a href="/products/ai-sales-agent/">AI Sales Agent</a> fills in the application, asks for the right income records and gets permission to submit it to you.</p>
+      <h3>Conversion</h3>
+      <p>Let customers apply in their own words.</p>
+      <p>A business owner asks for a ₹60 lakh home loan on WhatsApp. Kyma collects their income details, fills in the application and submits it to your team with their consent.</p>
       ${arrow("Explore Conversion", "/solutions/conversion/")}
     </div>
     ${application}
-  </div>
-  <div class="feedback">
-    <h3>“Which year’s tax return do I need?”</h3>
-    <div><p><a href="/products/journey-analytics/">Journey Analytics</a> shows you where borrowers stop and what they ask. If this question keeps coming up, test a clearer checklist in <a href="/products/journey-studio/">Journey Studio</a>.</p>
-    ${arrow("See all products", "/products/")}</div>
   </div>
 </section>`;
 }

@@ -15,7 +15,7 @@ An issuer could be named in an answer even though the card shown now has a spend
 
 ## Compare a consistent set of questions
 
-The planned product would let teams follow selected questions across answer engines. For a card launch, keep the wording and market consistent, then compare which cards appear, what conditions each answer gives and where a reader can verify them.
+Choose a set of questions to follow across answer engines. For a card launch, keep the wording and market consistent, then compare which cards appear, what conditions each answer gives and where a reader can verify them.
 
 ## Decide which page to revisit
 

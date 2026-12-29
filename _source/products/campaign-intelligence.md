@@ -13,7 +13,7 @@ Suppose an NBFC invites two groups to finish a business loan application. One gr
 
 ## Read the result by audience
 
-Campaign Intelligence would connect the audience and channel chosen in [Campaign Planner](/products/campaign-planner/) with the progress recorded in [Journey Analytics](/products/journey-analytics/). The team could compare how many people returned, supplied the missing information and submitted within the same time window.
+Compare the audience and channel chosen in [Campaign Planner](/products/campaign-planner/) with the progress recorded in [Journey Analytics](/products/journey-analytics/). Check how many people returned, supplied the missing information and submitted within the same time window.
 
 ## Give the next campaign a fair test
 

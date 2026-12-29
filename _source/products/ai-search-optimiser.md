@@ -15,8 +15,8 @@ A lender might publish an accurate checklist for salaried applicants and bury th
 
 ## Turn a question into a content brief
 
-The planned workflow would take a question from [Demand Explorer](/products/demand-explorer/) and help the marketing team identify missing information. In this case the brief would put both income routes together, link the lender’s current document list and give each applicant a relevant place to start.
+Start with a question from [Demand Explorer](/products/demand-explorer/) and look for information missing from the answer. In this case the brief would put both income routes together, link the lender’s current document list and give each applicant a relevant place to start.
 
 ## Check the explanation after publication
 
-Have the product owner verify the conditions and examples before publishing. Then repeat the original question across answer engines. [AI Visibility](/products/ai-visibility/) is planned to help compare those answers. A mention is only useful if the answer also describes the right conditions.
+Have the product owner verify the conditions and examples before publishing. Then repeat the original question across answer engines. See which differences to look for in [AI Visibility](/products/ai-visibility/). A mention is only useful if the answer also describes the right conditions.

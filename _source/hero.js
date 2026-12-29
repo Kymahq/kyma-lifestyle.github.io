@@ -1,6 +1,7 @@
 // Each example pairs a request or a set of enquiries with three actions and a business outcome.
 const examples = [
   {
+    mobile: ["enquiries", "qualified leads"],
     incoming: ["messages-square", "Daily enquiries across channels"],
     results: [
       ["list-filter", "Enquiries sorted by need"],
@@ -10,6 +11,7 @@ const examples = [
     outcome: ["users-round", "qualified leads"],
   },
   {
+    mobile: ["conversations", "completed applications"],
     incoming: ["plane-takeoff", "“Can I pay for my Japan trip in EMIs?”"],
     results: [
       ["hand-coins", "₹2 lakh loan disbursed"],
@@ -19,6 +21,7 @@ const examples = [
     outcome: ["hand-coins", "disbursed loans"],
   },
   {
+    mobile: ["abandoned applications", "recovered sales"],
     incoming: ["files", "Unfinished applications"],
     results: [
       ["scan-search", "Missing details flagged"],
@@ -28,6 +31,7 @@ const examples = [
     outcome: ["file-pen-line", "signed applications"],
   },
   {
+    mobile: ["customer questions", "product insights"],
     incoming: ["credit-card", "“I fly twice a month. Which card fits?”"],
     results: [
       ["credit-card", "Travel credit card issued"],
@@ -37,6 +41,7 @@ const examples = [
     outcome: ["credit-card", "issued cards"],
   },
   {
+    mobile: ["first purchases", "repeat business"],
     incoming: ["heart-pulse", "Health insurance enquiries"],
     results: [
       ["users-round", "Cover needs assessed"],
@@ -47,8 +52,8 @@ const examples = [
   },
 ];
 
-function example({ incoming, results, outcome }, index, icon) {
-  return `<div class="pulse-example" role="group" aria-label="${incoming[1]} example"${index ? " hidden" : ""}>
+function example({ incoming, results, outcome, mobile }, index, icon) {
+  return `<div class="pulse-example"${index ? " hidden" : ""}>
     <p class="request">${icon(incoming[0])}<span>${incoming[1]}</span></p>
     <ul class="gains">
       ${results.map(([glyph, text]) => `<li>${icon(glyph)}${text}</li>`).join("")}
@@ -57,6 +62,7 @@ function example({ incoming, results, outcome }, index, icon) {
       <span>Kyma turns <strong>${icon("message-circle")}customer enquiries</strong> into</span>
       <strong>${icon(outcome[0])}${outcome[1]}</strong>
     </p>
+    <p class="mobile-summary">Kyma turns ${mobile[0]} into <strong>${mobile[1]}</strong></p>
   </div>`;
 }
 

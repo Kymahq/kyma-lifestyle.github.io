@@ -112,8 +112,8 @@ ${footer}
   for (const [, name] of html.matchAll(/icons\.svg#([\w-]+)/g)) icons.add(name);
   write(url.slice(1) + (url.endsWith("/") ? "index.html" : ""), html);
 }
-const intro = (title, description, action = "", art = "", availability = "") =>
-  `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1>${availability}<p>${esc(description)}</p>${action}</div>${art}</div></div>`;
+const intro = (title, description, action = "", art = "") =>
+  `<div class="page-intro"><div class="wrap"><div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>${art}</div></div>`;
 page(
   "/",
   "The AI front office for BFSI",
@@ -138,14 +138,10 @@ for (const item of guides) {
     { article: true },
   );
 }
-const statusLine = (item) =>
-  item.status
-    ? `<span class="availability"${item.status === "Live" ? " data-live" : ""}>${item.status}</span>`
-    : "";
 const links = (title, items) =>
   items.length ? `<strong>${title}</strong>${listLinks(items)}` : "";
 function directory(groups) {
-  return `<div class="wrap index-list">${groups.map(({ name, items }) => `<section id="${name.toLowerCase().replaceAll(" ", "-")}"><h2>${name}</h2><div class="reading">${items.map((i) => `<a href="${i.url}"><h3>${i.name}${statusLine(i)}</h3><p>${esc(i.description)}</p>${icon("arrow-up-right")}</a>`).join("")}</div></section>`).join("")}</div>`;
+  return `<div class="wrap index-list">${groups.map(({ name, items }) => `<section id="${name.toLowerCase().replaceAll(" ", "-")}"><h2>${name}</h2><div class="reading">${items.map((i) => `<a href="${i.url}"><h3>${i.name}</h3><p>${esc(i.description)}</p>${icon("arrow-up-right")}</a>`).join("")}</div></section>`).join("")}</div>`;
 }
 function indexPage(slug, title, description, groups) {
   page(
@@ -179,9 +175,9 @@ page(
   "Two suites for financial institutions, from discovery to a completed application.",
   intro(
     "Kyma solutions",
-    "Choose the suite that fits your team. Each includes the products and measurement tools for that part of the customer journey.",
+    "Help customers discover the right financial product and apply for it in the same place they ask for help.",
   ) +
-    `<div class="wrap suite-index">${solutions.map((s) => `<section class="chapter"><div><h2>${s.name}</h2>${statusLine(s)}<p>${s.description}</p>${arrow("Explore " + s.name, s.url)}</div>${s.slug === "acquisition" ? lens : application}</section>`).join("")}</div>`,
+    `<div class="wrap suite-index">${solutions.map((s) => `<section class="chapter"><div><h2>${s.name}</h2><p>${s.description}</p>${arrow("Explore " + s.name, s.url)}</div>${s.slug === "acquisition" ? lens : application}</section>`).join("")}</div>`,
 );
 for (const item of [...products, ...solutions, ...industries, ...journeys]) {
   const product = products.includes(item),
@@ -224,14 +220,11 @@ for (const item of [...products, ...solutions, ...industries, ...journeys]) {
       conversion: application,
     }[item.slug] ?? (product ? illustration(item.slug) : "");
   const title = product ? "Kyma " + item.name : suite ? item.name : item.title;
-  const description =
-    (item.status && item.status !== "Live" ? item.status + ". " : "") +
-    item.description;
   page(
     item.url,
     item.title,
-    description,
-    intro(title, item.description, action, art, statusLine(item)) +
+    item.description,
+    intro(title, item.description, action, art) +
       `<div class="wrap detail"><article class="prose">${item.html}</article><aside>${aside}<strong>Related guide</strong><a href="${guide.url}">${esc(guide.title)}</a></aside></div>` +
       (suite
         ? directory([

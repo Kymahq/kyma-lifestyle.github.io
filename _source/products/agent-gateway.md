@@ -7,28 +7,26 @@ status: Roadmap
 description: Give authorised personal AI agents a way to research products and apply within the permissions each customer grants.
 guide: /guides/agent-permissions/
 ---
-## A future journey
+## What did the customer authorise?
 
 > “Find out what documents I need for a personal loan. Let me review everything before you apply.”
 
 A customer can give an agent permission to research a product while keeping the decision to apply. The challenge for an institution is knowing exactly which request it can honour.
 
-## How we envision it working
+## Check permission at each step
 
 1. **Discovery.** The institution makes product information available in a form an agent can interpret. It can answer a general question without requesting personal details.
 2. **Permission.** Before an agent sends information, the institution checks who authorised the request, which actions are covered and whether that authority is still valid.
 3. **Review.** The customer sees the relevant terms and proposed application. A request that goes beyond the original permission returns to the customer.
 4. **Handoff.** A permitted application enters the institution’s process for review. The institution retains the decision.
 
-This is a design direction. The access model and supported agent integrations are still being defined.
-
-## What teams can use today
+## When customers apply directly
 
 Use [AI Sales Agent](/products/ai-sales-agent/) to guide people directly on the web and WhatsApp. The [interactive demo](/?journey=loan#demo) shows how a customer can review details, decline consent and return to an application.
 
 ## Try a permission check
 
-In this fictional example the customer has authorised product research only. Choose a request to see how a future interface could respond.
+In this fictional example the customer has authorised product research only. Choose a request to see which actions that permission covers.
 
 <fieldset class="permissions">
 <legend>What is the agent asking to do?</legend>

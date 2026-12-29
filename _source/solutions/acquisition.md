@@ -3,22 +3,20 @@ name: Acquisition
 topic: Solutions
 status: In development
 title: Customer acquisition for financial institutions
-description: Find the questions customers ask AI, improve how your products appear in the answers and plan journeys for different audiences.
+description: Reach customers as they compare financial products in AI search. Match each campaign to the people most likely to apply.
 products: [demand-explorer, ai-search-optimiser, campaign-planner, ai-visibility, campaign-intelligence]
 guide: /guides/ai-search/
 ---
-## What does a self-employed borrower see?
+## Which questions put your product in the running?
 
-Imagine a lender that accepts business income but whose home loan page opens with a list of payslips. A prospective borrower may rule themselves out before the lender ever gets a chance to help.
+A business owner asks an AI assistant, “Which banks offer home loans if I don’t draw a salary?” A page that lists only payslips can leave your bank out of the answer, even if you accept business income.
 
-## Find the gap in your guidance
+## Make your eligibility criteria easy to find
 
-Kyma is developing Demand Explorer to estimate how often people ask questions like “Can I apply without a payslip?” and how closely those questions match the lender’s business. The marketing team can use that signal to prioritise a clearer explanation of which records the lender accepts.
+Start with the questions that matter to the customers you serve. Compare estimated demand with the products you offer. For self-employed borrowers, explain which tax returns and business records you accept and link directly to your home loan application.
 
-## Give each customer a relevant next step
+## Give each campaign a destination
 
-On the roadmap, AI Search Optimiser would help teams plan that edit. Campaign Planner would help send first-time applicants to the checklist and returning borrowers back to their saved application. Once a visitor chooses to apply, the [Conversion suite](/solutions/conversion/) can guide them through it.
+A first-time buyer may want to check documents before applying. A returning borrower may need to upload just one. Match the message and the channel to the next step each person needs.
 
-## Check what changed
-
-AI Visibility would track whether answers now surface the lender’s guidance. Campaign Intelligence would help compare which audiences reached a completed application. These are separate questions. A change in search visibility alone cannot tell you who applied.
+Once a customer starts, [Conversion](/solutions/conversion/) carries the application through to submission.

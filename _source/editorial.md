@@ -5,7 +5,7 @@ Write for product, sales, marketing and technology leads at financial institutio
 ## Planning a change
 
 1. Check the existing products, solutions and guides before proposing a URL. Expand an existing article if it answers the same question.
-2. Check the current product pages and any newer approved product notes. Customer journeys on the web and WhatsApp (including WhatsApp voice and text) and funnel analytics are live. AI search planning is in development. Optimisation, targeting, agent interfaces, AI visibility and audience-by-campaign analytics are roadmap topics. Label examples clearly. Reconcile availability when new evidence arrives.
+2. Check the current product pages and any newer approved product notes. Customer journeys on the web and WhatsApp (including WhatsApp voice and text) and funnel analytics are live. AI search planning is in development. Optimisation, targeting, agent interfaces, AI visibility and audience-by-campaign analytics are roadmap topics. Keep availability in internal notes and front matter. Do not publish status labels or imply that an unreleased feature is deployed. Label examples clearly. Reconcile availability when new evidence arrives.
 3. Ground claims in approved facts. Use primary sources for outside claims and link the relevant pages in the article. Give the reviewer a private source summary for internal material. Keep non-public names, customer data, internal documents and commercial discussions out of the repository. Never present a simulated outcome as a deployment or quote a synthetic character as a customer.
 4. Add a Markdown file. Example front matter for a new guide follows.
 
@@ -31,7 +31,7 @@ Every catalogue entry needs a short `name` and a `guide` path as well as the fie
 
 ## Visual style
 
-Use the original black prism artwork and silver mark with Instrument Sans and sentence case. Give each page one clear heading. The product and suite templates display release status and include it in metadata for future work. Use the existing templates for product details and guides.
+Use the original black prism artwork and silver mark with Instrument Sans and sentence case. Give each page one clear heading. Keep public copy and metadata focused on customer needs and intended workflows. Use the existing templates for product details and guides.
 
 Use motion to show what the visitor changed. Keep labels readable throughout, give keyboard and touch users the same actions and check the result with reduced motion enabled.
 

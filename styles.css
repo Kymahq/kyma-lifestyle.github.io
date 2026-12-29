@@ -679,47 +679,38 @@ nav.open {
     text-align: left;
   }
 }
+.mobile-summary {
+  display: none;
+}
 @media (max-width: 840px) {
   .hero {
-    --size: min(49vw, 28svh, 245px);
-    min-height: min(95svh, 950px);
-    gap: clamp(14px, 2.5svh, 30px);
-    padding: clamp(95px, 12svh, 130px) 0 26px;
+    --size: min(64vw, 36svh, 320px);
+    min-height: min(96svh, 980px);
+    padding: clamp(94px, 12svh, 132px) 0 18px;
+    gap: clamp(18px, 4svh, 42px);
   }
-  .pulse-stage {
-    grid-template-areas: "question" "scene" "results" "summary";
-    row-gap: clamp(8px, 1.5svh, 20px);
-  }
-  .request {
-    grid-area: question;
-    justify-self: center;
-    text-align: center;
-    margin: 0;
-    width: min(88%, 24ch);
-    min-height: 2.4em;
-    display: grid;
-    align-items: center;
-    font-size: clamp(1.06rem, 4.85vw, 1.52rem);
-    font-weight: 500;
-  }
-  .request .icon {
+  .request,
+  .gains,
+  .conversion {
     display: none;
   }
-  .gains {
-    grid-area: results;
-    justify-self: center;
-    width: 14.6em;
-    max-width: 94%;
-    grid-auto-rows: 2.04em;
-    font-size: clamp(0.95rem, 4.1vw, 1.13rem);
-    transform: none;
+  .pulse-stage {
+    row-gap: clamp(18px, 3.5svh, 38px);
   }
-  .gains li {
-    padding: 0;
+  .mobile-summary {
+    display: block;
+    grid-area: summary;
+    font-size: clamp(1rem, 4.45vw, 1.35rem);
+    color: #c3c4c9;
+    line-height: 1.35;
+    padding: 0 3vw;
   }
-  .gains .icon {
-    width: 1.18em;
-    height: 1.18em;
+  .mobile-summary strong {
+    display: block;
+    margin-top: 0.18em;
+    font-size: 1.42em;
+    font-weight: 550;
+    color: white;
   }
   .spectrum {
     mask-image: linear-gradient(
@@ -731,19 +722,10 @@ nav.open {
       #0009
     );
   }
-  .conversion {
-    margin-top: 1.2svh;
-  }
 }
 @media (min-width: 601px) and (max-width: 840px) {
-  .hero {
-    --size: min(31svh, 245px);
-  }
   .hero h1 {
     font-size: 6vw;
-  }
-  .conversion {
-    font-size: 1.1rem;
   }
 }
 @media (max-width: 600px) {
@@ -753,29 +735,21 @@ nav.open {
   .hero h1 span {
     display: block;
   }
-  .conversion {
-    flex-direction: column;
-    gap: 0.05em;
-    font-size: clamp(0.95rem, 4.25vw, 1.32rem);
-  }
-  .conversion > strong {
-    font-size: 1.18em;
-  }
 }
-@media (max-height: 775px) and (max-width: 740px) {
+@media (max-height: 775px) and (max-width: 840px) {
   .hero {
-    --size: min(42vw, 24svh);
-    gap: 10px;
-    padding: 86px 0 14px;
+    --size: min(55vw, 31svh);
+    gap: clamp(14px, 3.3svh, 26px);
+    padding: 88px 0 14px;
   }
   .pulse-stage {
-    row-gap: 5px;
+    row-gap: clamp(12px, 2.8svh, 22px);
   }
 }
-@media (max-width: 740px) and (max-height: 620px) {
+@media (max-width: 840px) and (max-height: 620px) {
   .hero {
-    --size: 20svh;
-    gap: 7px;
+    --size: 26svh;
+    gap: 12px;
   }
 }
 /* Keep the outer labels inside the fan as their minimum row height kicks in. */
@@ -852,8 +826,8 @@ nav.open {
     opacity: 0.76;
     animation-name: mobile-illuminate;
   }
-  .gains .icon {
-    animation: glow var(--cycle) ease infinite;
+  .hero.ready .mobile-summary {
+    animation: mobile-outcome var(--cycle) ease infinite;
   }
 }
 
@@ -966,16 +940,18 @@ nav.open {
     transform: translateX(68vw);
   }
 }
-/* Changing text shadows during the pulse triggers layout on every frame.
-   Fade the emphasis on the existing layer instead. */
-@keyframes glow {
+/* The outcome brightens as the pulse leaves the glass. */
+@keyframes mobile-outcome {
   0%,
-  48%,
-  72%,
   100% {
-    opacity: 0.8;
+    opacity: 0;
   }
-  58% {
+  6%,
+  41% {
+    opacity: 0.86;
+  }
+  53%,
+  93% {
     opacity: 1;
   }
 }
@@ -1574,8 +1550,7 @@ nav.open {
   text-align: center;
   font-size: clamp(2.15rem, 4.35vw, 4rem);
 }
-.chapter,
-.feedback {
+.chapter {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6%;
@@ -1597,8 +1572,7 @@ nav.open {
 .chapter h3 {
   font-size: clamp(1.95rem, 3.05vw, 2.8rem);
 }
-.chapter p,
-.feedback p {
+.chapter p {
   font-size: clamp(1.05rem, 1.4vw, 1.22rem);
   line-height: 1.57;
 }
@@ -1611,8 +1585,6 @@ nav.open {
   line-height: 1.35;
   color: var(--silver);
 }
-.chapter p a,
-.feedback p a,
 .sector > div a {
   color: #efefec;
   text-decoration: underline;
@@ -1620,13 +1592,10 @@ nav.open {
   text-underline-offset: 4px;
   transition: text-decoration-color 0.2s;
 }
-.chapter p a:hover,
-.feedback p a:hover,
 .sector > div a:hover {
   text-decoration-color: white;
 }
 .chapter .forward,
-.feedback .forward,
 .sector .forward {
   margin-top: 1.65rem;
   font-size: 1.08rem;
@@ -1642,14 +1611,6 @@ nav.open {
 }
 .page-intro:has(.optic) {
   background: black;
-}
-.feedback {
-  margin-top: clamp(46px, 6vw, 95px);
-  align-items: start;
-}
-.feedback h3 {
-  max-width: 13em;
-  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
 }
 @media (prefers-reduced-motion: no-preference) {
   .in-view .shine {
@@ -1770,27 +1731,12 @@ nav.open {
 .suite-index {
   padding: 42px 0 70px;
 }
-.availability {
-  display: block;
-  font-size: 1rem;
-  font-weight: 450;
-  margin-top: 12px;
-  color: #ffcfad;
-}
-.reading .availability {
-  font-size: 0.9rem;
-  margin-top: 7px;
-}
-.availability[data-live] {
-  color: var(--muted);
-}
 .detail aside .forward .icon {
   vertical-align: middle;
   margin-left: 5px;
 }
 @media (max-width: 740px) {
   .chapter,
-  .feedback,
   .selections {
     display: flex;
     flex-direction: column;
@@ -1815,10 +1761,6 @@ nav.open {
   }
   .application {
     transform: scale(1.1);
-  }
-  .feedback {
-    margin-top: 36px;
-    gap: 14px;
   }
   .industry-picker {
     display: block;

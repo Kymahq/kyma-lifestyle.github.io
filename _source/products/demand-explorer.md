@@ -15,9 +15,9 @@ A bank might appear for “personal loan” while leaving a more specific questi
 
 The second question gives the marketing team a clear job. Explain the institution’s policy in language a customer can use, then offer a relevant next step.
 
-## AI search planning is in development
+## How to prioritise customer questions
 
-Our planned workflow starts with the institution’s website, products and competitors. Kyma groups similar questions about Indian financial services, estimates how often they occur and prioritises them by relevance and frequency. The estimates help teams compare opportunities. They do not represent a complete count of private prompts.
+Start with the institution’s website, products and competitors. Group similar questions about Indian financial services, estimate how often they occur and rank them by relevance and frequency. The estimates help teams compare opportunities. They do not represent a complete count of private prompts.
 
 A useful output for a content lead is a short list of questions, the product each relates to and a clear reason to address it. [Read our guide to planning for AI search](/guides/ai-search/).
 
@@ -25,4 +25,4 @@ A useful output for a content lead is a short list of questions, the product eac
 
 Compare a broad query about home loan rates with one about income documents for a self-employed borrower. The second might have a smaller audience and still deserve attention if your bank serves that segment and your current page only mentions payslips.
 
-The next planned step is [AI Search Optimiser](/products/ai-search-optimiser/), which will help teams decide what to change on the page.
+Explore how [AI Search Optimiser](/products/ai-search-optimiser/) approaches that content decision.

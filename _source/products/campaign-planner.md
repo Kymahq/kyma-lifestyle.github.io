@@ -13,7 +13,7 @@ A first-time applicant wants to compare benefits. An existing customer may be el
 
 ## Plan the journey before sending the message
 
-Campaign Planner would help marketing teams choose a combination for each audience.
+Give each group a starting point that matches what they need.
 
 - **New customers** could start with a card comparison on the web.
 - **Returning applicants** could follow a permitted reminder to verify their identity and resume their application.
