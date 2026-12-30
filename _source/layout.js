@@ -6,7 +6,8 @@ import {
   journeys,
   select,
 } from "./catalogue.js";
-import { lens, application } from "./optics.js";
+import { acquisition } from "./acquisition.js";
+import { application } from "./optics.js";
 import { hero } from "./hero.js";
 export const booking = "https://cal.com/kymavatsal/30min";
 export const icon = (name) =>
@@ -189,11 +190,11 @@ function story() {
   <div class="chapter">
     <div>
       <h3>Acquisition</h3>
-      <p>Make the shortlist when customers ask AI.</p>
-      <p>Which lenders accept business income for a home loan? Find the questions your customers ask, answer them on your product pages and build campaigns around those needs.</p>
+      <p>Turn AI searches into qualified leads.</p>
+      <p>Reach buyers comparing providers on ChatGPT, Perplexity and other AI platforms. Answer their eligibility questions and give the right prospects a direct path to apply.</p>
       ${arrow("Explore Acquisition", "/solutions/acquisition/")}
     </div>
-    ${lens}
+    ${acquisition}
   </div>
   <div class="chapter">
     <div>

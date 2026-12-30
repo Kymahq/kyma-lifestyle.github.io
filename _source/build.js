@@ -1,3 +1,4 @@
+import { acquisition } from "./acquisition.js";
 import { lens, application } from "./optics.js";
 import { illustrations } from "./illustrations.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -177,7 +178,7 @@ page(
     "Kyma solutions",
     "Help customers discover the right financial product and apply for it in the same place they ask for help.",
   ) +
-    `<div class="wrap suite-index">${solutions.map((s) => `<section class="chapter"><div><h2>${s.name}</h2><p>${s.description}</p>${arrow("Explore " + s.name, s.url)}</div>${s.slug === "acquisition" ? lens : application}</section>`).join("")}</div>`,
+    `<div class="wrap suite-index">${solutions.map((s) => `<section class="chapter"><div><h2>${s.name}</h2><p>${s.description}</p>${arrow("Explore " + s.name, s.url)}</div>${s.slug === "acquisition" ? acquisition : application}</section>`).join("")}</div>`,
 );
 for (const item of [...products, ...solutions, ...industries, ...journeys]) {
   const product = products.includes(item),
@@ -216,7 +217,7 @@ for (const item of [...products, ...solutions, ...industries, ...journeys]) {
     {
       "ai-sales-agent": application,
       "demand-explorer": lens,
-      acquisition: lens,
+      acquisition,
       conversion: application,
     }[item.slug] ?? (product ? illustration(item.slug) : "");
   const title = product ? "Kyma " + item.name : suite ? item.name : item.title;

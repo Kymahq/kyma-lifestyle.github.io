@@ -1716,6 +1716,80 @@ nav.open {
 .page-intro:has(.optic) {
   background: black;
 }
+/* Use the available illustration width, including in the narrower suite intro. */
+.acquisition-art {
+  container-type: inline-size;
+  margin: 0 auto;
+  min-width: 0;
+}
+.acquisition-art svg {
+  width: 100%;
+  display: block;
+}
+.acquisition-art .acq-narrow {
+  display: none;
+}
+@container (max-width: 450px) {
+  .acquisition-art .acq-wide {
+    display: none;
+  }
+  .acquisition-art .acq-narrow {
+    display: block;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
+@media (min-width: 741px) {
+  .chapter:has(.acquisition-art) {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+  .chapter .acquisition-art {
+    max-width: none;
+  }
+  .page-intro .acquisition-art {
+    flex: 0 0 48%;
+    max-width: 48%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-view .ray-pulse {
+    animation: focus-ray var(--duration) linear var(--delay) both;
+  }
+  .in-view .ray-glint {
+    animation: focus-glint 0.68s ease-in-out var(--delay) both;
+  }
+  .in-view .lead-result {
+    animation: focus-lead 0.59s ease-out 1.62s backwards;
+  }
+}
+@keyframes focus-ray {
+  0% {
+    stroke-dashoffset: 33;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes focus-glint {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes focus-lead {
+  from {
+    opacity: 0.69;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .in-view .shine {
     animation: catch-light 2s var(--ease);
