@@ -1,0 +1,15 @@
+{
+  "name": "kyma-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node _source/build.js",
+    "check": "node _source/check.js"
+  },
+  "devDependencies": {
+    "lucide-static": "^0.577.0",
+    "marked": "^17.0.0",
+    "yaml": "^2.8.2"
+  },
+  "engines": { "node": ">=22" }
+}
