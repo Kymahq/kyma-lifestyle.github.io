@@ -1717,36 +1717,39 @@ nav.open {
   background: black;
 }
 /* Use the available illustration width, including in the narrower suite intro. */
-.acquisition-art {
+.suite-art {
   container-type: inline-size;
   margin: 0 auto;
   min-width: 0;
 }
-.acquisition-art svg {
+.suite-art svg {
   width: 100%;
   display: block;
 }
-.acquisition-art .acq-narrow {
+.suite-art .suite-narrow {
   display: none;
 }
 @container (max-width: 450px) {
-  .acquisition-art .acq-wide {
+  .suite-art .suite-wide {
     display: none;
   }
-  .acquisition-art .acq-narrow {
+  .suite-art .suite-narrow {
     display: block;
     max-width: 380px;
     margin-inline: auto;
   }
 }
 @media (min-width: 741px) {
-  .chapter:has(.acquisition-art) {
+  .chapter:has(.suite-art) {
     grid-template-columns: 0.88fr 1.12fr;
   }
-  .chapter .acquisition-art {
+  .chapter:nth-of-type(even):has(.suite-art) {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+  .chapter .suite-art {
     max-width: none;
   }
-  .page-intro .acquisition-art {
+  .page-intro .suite-art {
     flex: 0 0 48%;
     max-width: 48%;
   }
@@ -1757,6 +1760,18 @@ nav.open {
   }
   .in-view .ray-glint {
     animation: focus-glint 0.68s ease-in-out var(--delay) both;
+  }
+  .in-view .form-line,
+  .in-view .form-sign,
+  .in-view .form-send {
+    stroke-dasharray: 1;
+    animation: sign 0.24s ease-out var(--delay) backwards;
+  }
+  .in-view .form-sign {
+    animation: sign 0.73s ease-in-out 0.48s backwards;
+  }
+  .in-view .form-send {
+    animation: sign 0.83s ease-out 1.2s backwards;
   }
   .in-view .lead-result {
     animation: focus-lead 0.59s ease-out 1.62s backwards;

@@ -3,7 +3,8 @@ name: Acquisition
 topic: Solutions
 status: In development
 title: Customer acquisition for financial institutions
-description: Reach customers as they compare financial products in AI search. Match each campaign to the people most likely to apply.
+headline: Acquire customers across AI channels.
+description: Get your products in front of customers and their AI agents at the moment of intent. Turn searches, comparisons and agent requests into qualified leads.
 products: [demand-explorer, ai-search-optimiser, campaign-planner, ai-visibility, campaign-intelligence]
 guide: /guides/ai-search/
 ---
@@ -14,6 +15,12 @@ A business owner asks an AI assistant, “Which banks offer home loans if I don�
 ## Make your eligibility criteria easy to find
 
 Start with the questions that matter to the customers you serve. Compare estimated demand with the products you offer. For self-employed borrowers, explain which tax returns and business records you accept and link directly to your home loan application.
+
+## Respond when an agent builds the shortlist
+
+The same buyer might ask a personal AI agent to shortlist lenders that accept business income. Give the agent clear product terms, eligibility rules and a way to start an application. The agent can compare options without sharing the buyer’s tax returns.
+
+Moving from comparison to an application requires the buyer’s [separate authorisation](/guides/agent-permissions/).
 
 ## Give each campaign a destination
 

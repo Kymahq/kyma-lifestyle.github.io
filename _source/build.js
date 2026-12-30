@@ -1,3 +1,4 @@
+import { conversion } from "./conversion.js";
 import { acquisition } from "./acquisition.js";
 import { lens, application } from "./optics.js";
 import { illustrations } from "./illustrations.js";
@@ -20,6 +21,7 @@ import {
   cta,
   demoLink,
   home,
+  suiteChapters,
   guideList,
   illustration,
   trust,
@@ -176,9 +178,8 @@ page(
   "Two suites for financial institutions, from discovery to a completed application.",
   intro(
     "Kyma solutions",
-    "Help customers discover the right financial product and apply for it in the same place they ask for help.",
-  ) +
-    `<div class="wrap suite-index">${solutions.map((s) => `<section class="chapter"><div><h2>${s.name}</h2><p>${s.description}</p>${arrow("Explore " + s.name, s.url)}</div>${s.slug === "acquisition" ? acquisition : application}</section>`).join("")}</div>`,
+    "Reach buyers through AI search and agent requests, then guide them from product selection to submission.",
+  ) + `<div class="wrap suite-index">${suiteChapters("h2")}</div>`,
 );
 for (const item of [...products, ...solutions, ...industries, ...journeys]) {
   const product = products.includes(item),
@@ -218,7 +219,7 @@ for (const item of [...products, ...solutions, ...industries, ...journeys]) {
       "ai-sales-agent": application,
       "demand-explorer": lens,
       acquisition,
-      conversion: application,
+      conversion,
     }[item.slug] ?? (product ? illustration(item.slug) : "");
   const title = product ? "Kyma " + item.name : suite ? item.name : item.title;
   page(

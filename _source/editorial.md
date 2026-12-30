@@ -25,7 +25,7 @@ Use one clear answer up front, a practical workflow, an example, and a link to t
 Every catalogue entry needs a short `name` and a `guide` path as well as the fields above. For a working application example, add a `demo` key (loan, card or insurance) with a `label`.
 
 - Products use `topic` to group tools under Acquisition, Conversion or Measurement. Set `status` to Live, In development or Roadmap. Add the product slug to each applicable suite’s `products` list. Register an illustration in `_source/illustrations.js` or use an inline illustration in the build.
-- Solutions are purchasable suites. Use the same status vocabulary and list the individual products in display order. Measurement tools belong to one or both suites.
+- Solutions are purchasable suites. Set a short `headline` for the homepage and Solutions overview. Use the same status vocabulary and list the individual products in display order. Measurement tools belong to one or both suites.
 - Industries represent institutions. List the relevant financial products in `journeys` using their slugs. Each entry in `_source/journeys` uses Lending, Banking, Insurance or Investments as its topic and should link back through at least one institution. Write an illustrative question, a precise decision or handoff and a useful measurement.
 - Keep directory labels and URL redirects in `_source/catalogue.js` in sync. Rebuild and check both directions of any new link.
 

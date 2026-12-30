@@ -86,6 +86,21 @@ for (const item of [...products, ...solutions]) {
 }
 console.log("Verified catalogue groups, availability and legacy URLs.");
 
+for (const suite of solutions) {
+  assert(suite.headline, "Missing headline on " + suite.url);
+  for (const file of ["index.html", "solutions/index.html"]) {
+    const html = read(file);
+    assert(
+      html.includes(suite.headline),
+      "Missing " + suite.name + " headline in " + file,
+    );
+    assert(
+      html.includes(suite.description),
+      "Missing " + suite.name + " description in " + file,
+    );
+  }
+}
+
 const customerImages = read("index.html").match(
   /<section class="customers"[^>]*>([\s\S]*?)<\/section>/,
 )?.[1];

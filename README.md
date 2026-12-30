@@ -20,7 +20,7 @@ Open [the local homepage](http://localhost:3000/). Serve from the domain root so
 Point your agent at [the editorial workflow](_source/editorial.md). Use a feature branch, build, review a preview and commit the source plus generated output together. The current production branch is main. A push to main can publish.
 
 - Edit articles in `_source/guides`, commercial suites in `_source/solutions`, individual tools in `_source/products`, institutions in `_source/industries` and financial products in `_source/journeys`. A filename becomes its directory URL.
-- Catalogue grouping and legacy redirects live in `_source/catalogue.js`. Suite membership and industry links come from Markdown front matter. The Acquisition illustration lives in `_source/acquisition.js`. The other optical illustrations live in `_source/optics.js`.
+- Catalogue grouping and legacy redirects live in `_source/catalogue.js`. Suite membership and industry links come from Markdown front matter. The Acquisition and Conversion illustrations live in `_source/acquisition.js` and `_source/conversion.js`. They share colours, layout and light pulses in `_source/suite-art.js`. The other optical illustrations live in `_source/optics.js`.
 - Shared navigation, homepage, product links and footer live in `_source/layout.js`. Other page bodies are in `_source/pages`. Templates and metadata are in `_source/build.js`.
 - Edit `styles.css`, `script.js`, `hero.js` and `demo.js` directly. The build doesn't rewrite these files.
 - Add icons using the layout helper, or register runtime-only icon names in the build. Lucide and font licences are under `assets`.

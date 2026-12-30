@@ -7,7 +7,7 @@ import {
   select,
 } from "./catalogue.js";
 import { acquisition } from "./acquisition.js";
-import { application } from "./optics.js";
+import { conversion } from "./conversion.js";
 import { hero } from "./hero.js";
 export const booking = "https://cal.com/kymavatsal/30min";
 export const icon = (name) =>
@@ -177,35 +177,31 @@ ${[
 <noscript>Turn on JavaScript to try the simulated application.</noscript></div>
 <p class="caption">This demo uses fictional data. No application is submitted.</p></section></div>
 ${trust()}
-${story()}
+<section class="wrap band story" id="products">
+  <h2>How Kyma helps you sell</h2>
+  ${suiteChapters("h3")}
+</section>
 ${industryList()}
 <section id="guides" class="band wrap"><div class="row"><h2>Guides for financial teams</h2><a href="/guides/">All guides ${icon("arrow-right")}</a></div>${guideList(guides.slice(0, 3))}</section>`;
 }
 export const illustration = (id) =>
   `<img class="art" width="400" height="220" src="/assets/products/${id}.svg" alt="">`;
 
-function story() {
-  return `<section class="wrap band story" id="products">
-  <h2>How Kyma helps you sell</h2>
-  <div class="chapter">
+export function suiteChapters(heading) {
+  const artwork = { acquisition, conversion };
+  return solutions
+    .map(
+      (s) => `<section class="chapter">
     <div>
-      <h3>Acquisition</h3>
-      <p>Turn AI searches into qualified leads.</p>
-      <p>Reach buyers comparing providers on ChatGPT, Perplexity and other AI platforms. Answer their eligibility questions and give the right prospects a direct path to apply.</p>
-      ${arrow("Explore Acquisition", "/solutions/acquisition/")}
+      <${heading}>${s.name}</${heading}>
+      <p>${s.headline}</p>
+      <p>${s.description}</p>
+      ${arrow("Explore " + s.name, s.url)}
     </div>
-    ${acquisition}
-  </div>
-  <div class="chapter">
-    <div>
-      <h3>Conversion</h3>
-      <p>Let customers apply in their own words.</p>
-      <p>A business owner asks for a ₹60 lakh home loan on WhatsApp. Kyma collects their income details, fills in the application and submits it to your team with their consent.</p>
-      ${arrow("Explore Conversion", "/solutions/conversion/")}
-    </div>
-    ${application}
-  </div>
-</section>`;
+    ${artwork[s.slug]}
+  </section>`,
+    )
+    .join("");
 }
 
 function industryList() {

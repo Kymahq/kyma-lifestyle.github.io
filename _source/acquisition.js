@@ -1,9 +1,4 @@
-// Kyma brand guidelines, page 20. The focus and exit use the same
-// colours as the incident rays, with white at the brightest points.
-const orange = "#FE7615";
-const yellow = "#FFD24A";
-const blue = "#ACD8F4";
-const violet = "#7775F0";
+import { orange, yellow, blue, violet, pulse, suiteArt } from "./suite-art.js";
 
 const sources = [
   {
@@ -36,12 +31,6 @@ const sources = [
   },
 ];
 
-// Normalise path lengths so the pulse arrives at the glass at the same
-// time in both layouts. The underlying light stays visible throughout.
-function pulse(d, delay, duration, width = 2) {
-  return `<path class="ray-pulse" style="--delay:${delay}s;--duration:${duration}s" d="${d}" pathLength="100" fill="none" stroke="white" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="33 200" opacity="0"/>`;
-}
-
 function diagram(layout) {
   const narrow = layout === "narrow";
   const id = "acq-" + layout + "-";
@@ -58,7 +47,7 @@ function diagram(layout) {
       <ellipse rx="41" ry="32" opacity=".8"/><ellipse rx="68" ry="3.2"/><ellipse rx="2.4" ry="16"/>
     </g>`;
   }
-  return `<svg class="acq-${layout}" viewBox="0 0 ${narrow ? "400 446" : "820 430"}" aria-hidden="true" font-weight="500">
+  return `<svg class="suite-${layout}" viewBox="0 0 ${narrow ? "400 446" : "820 430"}" aria-hidden="true" font-weight="500">
     <defs>
       <filter id="${id}soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
       <linearGradient id="${id}crystal">
@@ -105,6 +94,7 @@ function diagram(layout) {
   </svg>`;
 }
 
-export const acquisition = `<figure class="optic acquisition-art" role="img" aria-label="Searches on ${sources.map((s) => s.name).join(", ")} and other AI platforms converge through Kyma’s glass mark into qualified leads.">
-  ${diagram("wide")}${diagram("narrow")}
-</figure>`;
+export const acquisition = suiteArt(
+  `AI searches and agent requests on ${sources.map((s) => s.name).join(", ")} and other platforms converge through Kyma’s glass mark into qualified leads.`,
+  diagram,
+);
